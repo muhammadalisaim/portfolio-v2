@@ -1,23 +1,22 @@
-# Muhammad Ali Saim - Portfolio
+# Muhammad Ali Saim — Official Cybersecurity, SOC Automation & AI Engineering Portfolio
 
-Interactive, dark-first cybersecurity portfolio and security operations showcase.
+Interactive, dark-first professional portfolio engineered for **Muhammad Ali Saim** (Cyber Security Scholar @ IUB · Full-Time AI & Technology Intern @ CAIPSD · Top-4 / Top-5 Hack The Box CTF Player).
 
-## Highlights
-- **SentinelMesh / AegisSOC**: Autonomous multi-agent Security Operations Center (Triage, Threat Intel, Graph Analysis, Remediation).
-- **Projects**: FaceAttend (Biometric Eye-Liveness Attendance), AI Mock Interview Coach, RBAC Portals, DTRS, and Student Management Prototype.
-- **Experience**: AI and Technology Intern at Centre of Artificial Intelligence and Professional Skills Development (CAIPSD), IUB.
-- **Competitions & Certifications**: 34,900 points & 37/37 flags in CTF challenges, Splunk Enterprise Certified Admin, VirusTotal Certified Analyst.
+## Key Highlights
+- **Interactive 4-Agent SentinelMesh AI SOC Simulator**: Walkthrough and live attack triage simulation across Triage, Threat Intel (VirusTotal/AbuseIPDB), Neo4j Blast-Radius Graph, and Remediation Playbooks.
+- **8 Production & Security Engineering Case Studies**: SentinelMesh / AegisSOC, CAIPSD Cryptographic QR Event Gate, InternSync AI, FaceAttend (EAR Biometric Anti-Spoofing), AI Mock Interview Coach, 4-Tier RBAC Engine, DTRS, and CAIPSD SuperAdmin Portal & Audit Copilot.
+- **Competitive CTF Scoreboard**: Verified rankings (`4th/80` HTB 20/20, `5th/105` MCTX HTB 25/25, `13th/139` SecFest'26, `37/37` Team I CAN, Chronos CSCTF 2026 Seniors Division, EC-Council Hackerverse CTF).
+- **13 Official Certificates Vault + Zoom Lightbox**: High-resolution previews and direct issuer verification links (`CCEP`, `CNSF`, Hack The Box, Chronos Security, EC-Council, Ignite, Cloudflight CCC, IUB CAIPSD) + Google Developer Program Premium Tier badges.
+- **6 Connected Ecosystem Profiles**: LinkedIn, GitHub, Hack The Box CTF (`#1101018`), Google Developers, Tuwaiq Academy, and Instagram, plus downloadable official PDF CV and `⌘K` / `Ctrl+K` Command Palette.
 
-## Features
-- Pure standalone HTML/CSS/JS with zero external runtime dependencies.
-- Responsive design tailored for mobile (320px–480px), tablets, and desktop displays.
-- Fluid typography, interactive particle network background, and dark/light mode toggle.
-- Concentric timeline node alignment and zero layout shift (CLS).
-
-## Quick Start
-Open `index.html` in any modern web browser or serve locally:
+## Local Preview
+Zero build step required — runs natively on GitHub Pages, Netlify, Vercel, or any static server:
 
 ```bash
-python3 -m http.server 8000
+cd /home/manager/.gemini/antigravity/scratch/muhammad-ali-saim-portfolio
+python3 -m http.server 8080
 ```
-Then visit `http://localhost:8000`.
+Then open `http://localhost:8080`.
+
+## Deploy to GitHub Pages
+Push this directory to your GitHub repository (`portfolio` or `muhammadalisaim.github.io`) — `.github/workflows/deploy.yml` is pre-configured for automatic GitHub Pages deployment on every push to `main`.

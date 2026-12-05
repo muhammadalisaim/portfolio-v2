@@ -1,6 +1,2 @@
 .DS_Store
-Thumbs.db
 node_modules/
-*.log
-.tempmediaStorage/
-test_*.html
