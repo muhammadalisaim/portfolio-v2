@@ -10,7 +10,7 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Muhammad Ali Saim — Cybersecurity, SOC Automation & AI Engineering" />
-  <meta property="og:description" content="Autonomous Multi-Agent AI SOC (SentinelMesh), Anti-Spoofing Biometrics (FaceAttend), Top #4 & #5 HTB CTF Finishes, & 13 Verified Credentials." />
+  <meta property="og:description" content="Autonomous Multi-Agent AI SOC (SentinelMesh), Anti-Spoofing Biometrics (FaceAttend), Top #4 & #5 HTB CTF Finishes, & 14 Verified Credentials." />
   <meta property="og:image" content="assets/portrait.jpg" />
 
   <!-- Official MAS Brand Favicon -->
@@ -64,6 +64,7 @@
   </div>
   <canvas class="webgl-canvas" id="webgl-canvas" aria-hidden="true"></canvas>
   <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="cyber-radar-sweep" aria-hidden="true"></div>
 
   <!-- Subtle Precision Cursor Ring -->
   <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
@@ -123,7 +124,7 @@
         <a href="#soc-lab">AI SOC Deck</a>
         <a href="#projects">Projects (8)</a>
         <a href="#ctf">CTF Scoreboard</a>
-        <a href="#credentials">Credentials (13)</a>
+        <a href="#credentials">Credentials (14)</a>
         <a href="#skills">Tech Arsenal</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
@@ -156,6 +157,7 @@
             </h1>
 
             <div class="hero__role-box hero-stagger" style="--d:0.22s" aria-live="polite">
+              <span aria-hidden="true" style="opacity:0.72">&gt;_</span>
               <span id="typed-role">SOC Automation &amp; Threat Detection</span><span class="hero__cursor" aria-hidden="true"></span>
             </div>
 
@@ -173,49 +175,54 @@
                 <span>↓</span>
               </a>
               <a href="#credentials" class="btn btn--ghost">
-                <span>View 13 Credentials</span>
+                <span>View 14 Credentials</span>
               </a>
             </div>
 
             <div class="hero__socials hero-stagger" style="--d:0.4s" id="hero-socials" aria-label="Official Ecosystem Profiles"></div>
           </div>
 
-          <!-- Laser-Border Portrait Card + Rotating Cyber-Compass + Responsive HUD Badges -->
+          <!-- Pure-GPU Laser-Frame Portrait Card + Dual Rotating Cyber-Compass -->
           <div class="portrait-stage hero-stagger" style="--d:0.2s">
             <svg class="portrait-compass" viewBox="0 0 400 400" fill="none" aria-hidden="true">
               <g class="compass-ring-cw">
-                <circle cx="200" cy="200" r="192" stroke="rgba(56,189,248,0.22)" stroke-width="1.2" stroke-dasharray="4 10" />
+                <circle cx="200" cy="200" r="192" stroke="rgba(56,189,248,0.24)" stroke-width="1.2" stroke-dasharray="4 10" />
                 <circle cx="200" cy="8" r="3.5" fill="#38bdf8" />
                 <circle cx="200" cy="392" r="3.5" fill="#fb7185" />
               </g>
               <g class="compass-ring-ccw">
-                <circle cx="200" cy="200" r="176" stroke="rgba(251,113,133,0.26)" stroke-width="1.5" stroke-dasharray="48 34 16 34" />
+                <circle cx="200" cy="200" r="176" stroke="rgba(251,113,133,0.28)" stroke-width="1.5" stroke-dasharray="48 34 16 34" />
               </g>
               <g class="compass-pulse-arc">
-                <circle cx="200" cy="200" r="160" stroke="rgba(16,185,129,0.18)" stroke-width="1" />
+                <circle cx="200" cy="200" r="160" stroke="rgba(16,185,129,0.2)" stroke-width="1" />
               </g>
             </svg>
-            <div class="portrait-radar" aria-hidden="true"></div>
 
-            <div class="portrait-card laser-border" id="portrait-card">
-              <div class="portrait-frame">
-                <img
-                  src="assets/portrait.jpg"
-                  alt="Muhammad Ali Saim"
-                  width="900"
-                  height="900"
-                  fetchpriority="high"
-                />
-                <div class="portrait-scan" aria-hidden="true"></div>
-                <div class="portrait-glare" aria-hidden="true"></div>
-              </div>
-
-              <div class="portrait-meta">
-                <div>
-                  <div class="portrait-meta__name">Muhammad Ali Saim</div>
-                  <div class="portrait-meta__sub">HTB #1101018 · Bahawalpur, PK</div>
+            <div class="laser-frame">
+              <div class="portrait-card" id="portrait-card">
+                <div class="portrait-frame">
+                  <img
+                    src="assets/portrait.jpg"
+                    alt="Muhammad Ali Saim"
+                    width="900"
+                    height="900"
+                    fetchpriority="high"
+                  />
+                  <span class="portrait-reticle portrait-reticle--tl" aria-hidden="true"></span>
+                  <span class="portrait-reticle portrait-reticle--tr" aria-hidden="true"></span>
+                  <span class="portrait-reticle portrait-reticle--bl" aria-hidden="true"></span>
+                  <span class="portrait-reticle portrait-reticle--br" aria-hidden="true"></span>
+                  <div class="portrait-scan" aria-hidden="true"></div>
+                  <div class="portrait-glare" aria-hidden="true"></div>
                 </div>
-                <span class="verified-pill">VERIFIED</span>
+
+                <div class="portrait-meta">
+                  <div>
+                    <div class="portrait-meta__name">Muhammad Ali Saim</div>
+                    <div class="portrait-meta__sub">HTB #1101018 · Bahawalpur, PK</div>
+                  </div>
+                  <span class="verified-pill">VERIFIED</span>
+                </div>
               </div>
             </div>
           </div>
@@ -294,11 +301,11 @@
 
           <div class="card-beam metric-card reveal" style="--stagger:225ms">
             <div class="metric-card__head">
-              <span class="metric-card__num" data-count="13">13</span>
+              <span class="metric-card__num" data-count="14">14</span>
               <span class="badge-soft badge-soft--emerald">Verified PDF</span>
             </div>
             <div class="metric-card__title">Official Certificates &amp; Honors</div>
-            <p class="metric-card__desc">Red Team Leaders CCEP/CNSF, EC-Council, Ignite &amp; Cloudflight</p>
+            <p class="metric-card__desc">Red Team Leaders CCEP/CNSF, AMD AI League, EC-Council &amp; Ignite</p>
             <svg class="metric-sparkline" viewBox="0 0 200 28" aria-hidden="true">
               <path class="spark-path" stroke="rgba(16,185,129,0.35)" d="M2 24 L36 21 L74 17 L110 14 L146 10 L176 6 L198 4"/>
               <path class="spark-pulse" stroke="#10b981" d="M2 24 L36 21 L74 17 L110 14 L146 10 L176 6 L198 4"/>
@@ -332,8 +339,9 @@
           </div>
         </div>
 
-        <div class="soc-deck laser-border reveal">
-          <div class="soc-deck__top">
+        <div class="laser-frame reveal">
+          <div class="soc-deck">
+            <div class="soc-deck__top">
             <div>
               <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
                 <span class="badge-soft badge-soft--crimson">4 LangGraph Agents</span>
@@ -393,6 +401,7 @@
               </div>
               <div class="soc-terminal__body" id="soc-terminal-body"></div>
             </div>
+          </div>
           </div>
         </div>
       </div>
@@ -461,10 +470,10 @@
           </div>
 
           <div class="filter-bar" role="tablist" aria-label="Filter credentials">
-            <button type="button" class="filter-pill is-active" data-cert-filter="all">All (13)</button>
+            <button type="button" class="filter-pill is-active" data-cert-filter="all">All (14)</button>
             <button type="button" class="filter-pill" data-cert-filter="cert">Certifications (2)</button>
             <button type="button" class="filter-pill" data-cert-filter="ctf">CTFs (7)</button>
-            <button type="button" class="filter-pill" data-cert-filter="hackathon">Contests (3)</button>
+            <button type="button" class="filter-pill" data-cert-filter="hackathon">Contests (4)</button>
             <button type="button" class="filter-pill" data-cert-filter="workshop">Workshops (1)</button>
           </div>
         </div>

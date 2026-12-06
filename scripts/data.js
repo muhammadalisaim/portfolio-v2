@@ -390,6 +390,18 @@ RETURN crown.name AS CrownJewel, crown.exposure_score AS Risk
       detail: "Completed all exam requirements covering network defense architecture, packet inspection, firewalling, and intrusion analysis."
     },
     {
+      id: "amd-ai-league",
+      category: "hackathon",
+      portrait: true,
+      title: "AMD AI League — Certificate of Completion (AMD ROCm & Llama)",
+      issuer: "Lablab.ai · NativelyAI",
+      date: "01 Sep – 01 Dec 2026",
+      credentialId: "C5B462EC8EDBB4596B26F7B43B57D7AF9",
+      verifyUrl: "https://lablab.ai",
+      image: "assets/certs/amd-ai-league.jpg",
+      detail: "Awarded for outstanding performance, attendance, and successfully completing & submitting an AI engineering solution built on AMD ROCm and Llama in the AMD AI League."
+    },
+    {
       id: "htb-mctx",
       category: "ctf",
       title: "MCTX's HTB Public Cybersecurity Challenge — Rank #5",
@@ -480,6 +492,7 @@ RETURN crown.name AS CrownJewel, crown.exposure_score AS Risk
     {
       id: "ccc-data-ai",
       category: "hackathon",
+      portrait: true,
       title: "42nd Cloudflight Coding Contest — Data / AI Track",
       issuer: "Cloudflight GmbH (Munich)",
       date: "23 Oct 2026",
@@ -491,6 +504,7 @@ RETURN crown.name AS CrownJewel, crown.exposure_score AS Risk
     {
       id: "ccc-classic",
       category: "hackathon",
+      portrait: true,
       title: "42nd Cloudflight Coding Contest — Classic Track",
       issuer: "Cloudflight GmbH (Munich)",
       date: "23 Oct 2026",
@@ -545,8 +559,8 @@ RETURN crown.name AS CrownJewel, crown.exposure_score AS Risk
     },
     {
       title: "Autonomous AI & Computer Vision",
-      sub: "Agentic Workflows & Liveness",
-      tags: ["LangGraph", "LangChain", "Multi-Agent Systems", "Gemini API", "OpenAI API", "TensorFlow.js", "face-api.js", "EAR Liveness Anti-Spoofing"]
+      sub: "Agentic Workflows, ROCm & Liveness",
+      tags: ["LangGraph", "LangChain", "AMD ROCm & Llama", "Multi-Agent Systems", "Gemini API", "OpenAI API", "TensorFlow.js", "face-api.js", "EAR Liveness Anti-Spoofing"]
     },
     {
       title: "Security Engineering",
