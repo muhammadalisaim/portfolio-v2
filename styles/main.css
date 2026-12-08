@@ -667,6 +667,8 @@ ul {
   font-size: 0.64rem;
   color: var(--ink-muted);
   letter-spacing: 0.06em;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -3019,6 +3021,23 @@ ul {
 @media (min-width: 1600px) {
   :root {
     --container: 1380px;
+  }
+}
+
+/* Compact Desktops & 13-inch Laptops (1081px – 1260px) */
+@media (max-width: 1260px) {
+  .nav-links a {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+  .cmd-trigger span,
+  .cmd-trigger kbd {
+    display: none;
+  }
+  .cmd-trigger {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
   }
 }
 

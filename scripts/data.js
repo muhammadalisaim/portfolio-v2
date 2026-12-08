@@ -402,6 +402,39 @@ RETURN crown.name AS CrownJewel, crown.exposure_score AS Risk
       detail: "Awarded for outstanding performance, attendance, and successfully completing & submitting an AI engineering solution built on AMD ROCm and Llama in the AMD AI League."
     },
     {
+      id: "tuctf-2026",
+      category: "ctf",
+      title: "TUCTF 2026 — 146th University Bracket / 262nd Overall",
+      issuer: "TUCTF · Team Dark_Packet",
+      date: "07 Dec 2026",
+      credentialId: "Team Dark_Packet · 146th Univ / 262nd Overall",
+      verifyUrl: null,
+      image: "assets/certs/tuctf-2026.jpg",
+      detail: "Competed as muhammadalisaim with Team Dark_Packet in TUCTF26, finishing 146th in the University bracket and 262nd place overall internationally."
+    },
+    {
+      id: "hacktheweb-2026",
+      category: "ctf",
+      title: "HackTheWeb CTF 2026 — Web Security Capture The Flag",
+      issuer: "Peshawar Pentesters",
+      date: "05 Dec 2026",
+      credentialId: "HTW26-QZ6M-9ABC",
+      verifyUrl: "https://peshawarpentesters.org/verify",
+      image: "assets/certs/hacktheweb-2026.jpg",
+      detail: "Recognized for methodical analysis, adversarial thinking, and resourceful problem solving across web security exploitation challenges at HackTheWeb CTF 2026."
+    },
+    {
+      id: "iub-ai-unleashed",
+      category: "workshop",
+      title: "2 Days AI Unleashed: Hands-On Workshop on AI Tools (Antigravity & More)",
+      issuer: "CAIPSD · Directorate of IT, IUB",
+      date: "26 – 27 Nov 2026",
+      credentialId: "8 Hours Intensive (4 Hrs/Day) · CAIPSD",
+      verifyUrl: "mailto:caipsd@iub.edu.pk",
+      image: "assets/certs/iub-ai-unleashed.jpg",
+      detail: "Completed 2-day (4 hours/day) hands-on AI engineering workshop on Antigravity and modern agentic AI tools at The Islamia University of Bahawalpur."
+    },
+    {
       id: "htb-mctx",
       category: "ctf",
       title: "MCTX's HTB Public Cybersecurity Challenge — Rank #5",
