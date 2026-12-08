@@ -424,6 +424,17 @@ RETURN crown.name AS CrownJewel, crown.exposure_score AS Risk
       detail: "Recognized for methodical analysis, adversarial thinking, and resourceful problem solving across web security exploitation challenges at HackTheWeb CTF 2026."
     },
     {
+      id: "n0v4ctf-2026",
+      category: "ctf",
+      title: "N0V4CTF 2026 — Official Jeopardy CTF Participant",
+      issuer: "NovaRun Organizing Committee",
+      date: "29 Nov 2026",
+      credentialId: "Official Participant · N0V4CTF 2026",
+      verifyUrl: null,
+      image: "assets/certs/n0v4ctf-2026.jpg",
+      detail: "Recognized for active participation and hands-on cybersecurity problem solving in the official N0V4CTF 2026 Jeopardy Capture The Flag organized by NovaRun."
+    },
+    {
       id: "iub-ai-unleashed",
       category: "workshop",
       title: "2 Days AI Unleashed: Hands-On Workshop on AI Tools (Antigravity & More)",
