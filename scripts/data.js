@@ -547,6 +547,18 @@ RETURN crown.name AS CrownJewel, crown.exposure_score AS Risk
       detail: "Solved multi-level algorithmic optimization problems under timed competitive constraints."
     },
     {
+      id: "ccc-school",
+      category: "hackathon",
+      portrait: true,
+      title: "42nd Cloudflight Coding Contest — School Track",
+      issuer: "Cloudflight GmbH (Munich)",
+      date: "23 Oct 2026",
+      credentialId: "42nd SCHOOL CCC",
+      verifyUrl: "https://codingcontest.org",
+      image: "assets/certs/ccc-school.jpg",
+      detail: "Completed multi-stage problem-solving levels in the 42nd Cloudflight Coding Contest School Track hosted online by Cloudflight Germany."
+    },
+    {
       id: "iub-speaking",
       category: "workshop",
       title: "Speaking in Focus: Speak with Confidence (3-Day Workshop)",
