@@ -161,11 +161,11 @@ muhammad-ali-saim
 <span class="t-dim">+ CSCTF 2026 · EC-Council AD (1 CPE) · TUCTF26 · N0V4CTF</span>`,
 
     certs: `<span class="t-cmd">$ ./certs.sh --verified-count</span>
-<span class="t-ok">20 Official Verified Credentials Loaded:</span>
-- CCEP &amp; CNSF (Red Team Leaders — Verified Exams)
-- AMD AI League (AMD ROCm &amp; Llama — Lablab.ai / NativelyAI)
-- CAIPSD Certificate of Appreciation (AI Team Innovation)
-- 10 International CTFs · 5 Coding Contests · 3 Honors/Workshops`,
+<span class="t-ok">20 Official Verified Credentials:</span>
+- CCEP &amp; CNSF (Red Team Leaders Exams)
+- AMD AI League (AMD ROCm &amp; Llama)
+- CAIPSD Appreciation (AI Team Innovation)
+- 10 CTFs · 5 Contests · 3 Honors/Workshops`,
 
     contact: `<span class="t-cmd">$ ./contact.sh</span>
 <span class="t-key">email:</span>    saimmalik4728@gmail.com

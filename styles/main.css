@@ -463,6 +463,8 @@ ul { list-style: none; }
 
 /* Interactive Hero Terminal Card */
 .term-card {
+  width: 100%;
+  min-width: 0;
   background: var(--terminal);
   border: 1px solid var(--line2);
   border-radius: 16px;
@@ -497,24 +499,31 @@ ul { list-style: none; }
   font-family: var(--font-mono);
   font-size: 0.76rem;
   color: #7186a8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .term-card__body {
   padding: 20px 22px 22px;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.72;
+  font-size: clamp(0.71rem, 1.05vw, 0.8rem);
+  line-height: 1.68;
   color: #d6e2f5;
-  min-height: 292px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
 }
 
 .term-output {
+  height: 188px;
+  overflow-y: auto;
+  overflow-x: auto;
   white-space: pre-wrap;
   word-break: break-word;
+  scrollbar-width: thin;
+  scrollbar-color: #24365c transparent;
 }
 
 .t-cmd { color: #fb7185; font-weight: 600; }
@@ -936,7 +945,11 @@ ul { list-style: none; }
   font-family: var(--font-mono);
   font-size: 0.76rem;
   line-height: 1.66;
+  height: 318px;
+  overflow-y: auto;
   overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #24365c transparent;
 }
 
 .soc-term__json {
@@ -1771,6 +1784,16 @@ ul { list-style: none; }
 
 @media (max-width: 600px) {
   .logo__suffix { display: none; }
+  .term-card__body {
+    padding: 16px;
+  }
+  .term-output {
+    height: 206px;
+  }
+  .term-pill {
+    padding: 6px 11px;
+    font-size: 0.71rem;
+  }
   .fact-list,
   .mobile-drawer__grid {
     grid-template-columns: minmax(0, 1fr);
