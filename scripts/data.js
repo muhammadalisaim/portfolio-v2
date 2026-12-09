@@ -412,6 +412,18 @@ RETURN crown.name AS CrownJewel, crown.exposure_score AS Risk
       image: "assets/certs/caipsd-appreciation.jpg",
       ceremonyPhoto: "assets/certs/caipsd-appreciation-ceremony.jpg",
       ceremonyCaption: "Receiving Certificate of Appreciation at CAIPSD Centre, IUB",
+      ceremonyPhotos: [
+        {
+          src: "assets/certs/caipsd-appreciation-ceremony.jpg",
+          label: "Presentation Photo",
+          caption: "Receiving Certificate of Appreciation at CAIPSD Centre, IUB"
+        },
+        {
+          src: "assets/certs/caipsd-appreciation-group.jpg",
+          label: "Group Ceremony Photo",
+          caption: "CAIPSD & Directorate of IT Leadership Award Ceremony Group Photo, IUB"
+        }
+      ],
       detail: "Presented by Mr. Faisal Shahzad (Director IT) and Mr. Muhammad Farid Zamir (CAIPSD Manager) in recognition of innovation, dedication, and technical contributions to the CAIPSD AI Team."
     },
     {

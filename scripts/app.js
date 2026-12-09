@@ -404,21 +404,49 @@
       .join("");
   }
 
+  function getCertPhotos(cert) {
+    if (Array.isArray(cert.ceremonyPhotos) && cert.ceremonyPhotos.length) {
+      return cert.ceremonyPhotos;
+    }
+    if (cert.ceremonyPhoto) {
+      return [{ src: cert.ceremonyPhoto, label: "Award Ceremony Photo", caption: cert.ceremonyCaption || cert.title }];
+    }
+    return [];
+  }
+
   const certsGrid = document.getElementById("certs-grid");
   if (certsGrid) {
     certsGrid.innerHTML = DATA.certificates
-      .map(
-        (cert) => `
+      .map((cert) => {
+        const photos = getCertPhotos(cert);
+        let thumbHtml = "";
+        let thumbCls = cert.portrait ? "cert-thumb--portrait" : "";
+
+        if (photos.length >= 2) {
+          thumbCls = "cert-thumb--trio";
+          thumbHtml = `
+            <span class="cert-thumb__pane"><img src="${cert.image}" alt="${escapeHtml(cert.title)} — ${escapeHtml(cert.issuer)}" loading="lazy" decoding="async" /></span>
+            <span class="cert-thumb__stack">
+              <span class="cert-thumb__pane cert-thumb__pane--photo"><img src="${photos[0].src}" alt="${escapeHtml(photos[0].caption)}" loading="lazy" decoding="async" /></span>
+              <span class="cert-thumb__pane cert-thumb__pane--photo"><img src="${photos[1].src}" alt="${escapeHtml(photos[1].caption)}" loading="lazy" decoding="async" /></span>
+            </span>
+            <span class="cert-thumb__tag">Cert + ${photos.length} Photos ↗</span>`;
+        } else if (photos.length === 1) {
+          thumbCls = "cert-thumb--pair";
+          thumbHtml = `
+            <span class="cert-thumb__pane"><img src="${cert.image}" alt="${escapeHtml(cert.title)} — ${escapeHtml(cert.issuer)}" loading="lazy" decoding="async" /></span>
+            <span class="cert-thumb__pane cert-thumb__pane--photo"><img src="${photos[0].src}" alt="${escapeHtml(photos[0].caption)}" loading="lazy" decoding="async" /></span>
+            <span class="cert-thumb__tag">Cert + Photo ↗</span>`;
+        } else {
+          thumbHtml = `
+            <img src="${cert.image}" alt="${escapeHtml(cert.title)} — ${escapeHtml(cert.issuer)}" loading="lazy" decoding="async" />
+            <span class="cert-thumb__tag">Inspect ↗</span>`;
+        }
+
+        return `
         <article class="cert-card reveal" data-cert-cat="${cert.category}">
-          <button type="button" class="cert-thumb ${cert.portrait ? "cert-thumb--portrait" : ""} ${cert.ceremonyPhoto ? "cert-thumb--pair" : ""}" data-open-cert="${cert.id}" aria-label="Inspect credential: ${escapeHtml(cert.title)}">
-            ${
-              cert.ceremonyPhoto
-                ? `<span class="cert-thumb__pane"><img src="${cert.image}" alt="${escapeHtml(cert.title)} — ${escapeHtml(cert.issuer)}" loading="lazy" decoding="async" /></span>
-                   <span class="cert-thumb__pane cert-thumb__pane--photo"><img src="${cert.ceremonyPhoto}" alt="${escapeHtml(cert.ceremonyCaption || cert.title)}" loading="lazy" decoding="async" /></span>
-                   <span class="cert-thumb__tag">Cert + Photo ↗</span>`
-                : `<img src="${cert.image}" alt="${escapeHtml(cert.title)} — ${escapeHtml(cert.issuer)}" loading="lazy" decoding="async" />
-                   <span class="cert-thumb__tag">Inspect ↗</span>`
-            }
+          <button type="button" class="cert-thumb ${thumbCls}" data-open-cert="${cert.id}" aria-label="Inspect credential: ${escapeHtml(cert.title)}">
+            ${thumbHtml}
           </button>
           <div class="cert-body">
             <div>
@@ -435,8 +463,8 @@
               }
             </div>
           </div>
-        </article>`
-      )
+        </article>`;
+      })
       .join("");
   }
 
@@ -474,8 +502,6 @@
   -------------------------------------------------------------------------- */
   const certModal = document.getElementById("cert-modal");
   const certModalTitle = document.getElementById("cert-modal-title");
-  const certModalImg = document.getElementById("cert-modal-img");
-  const certModalPhoto = document.getElementById("cert-modal-photo");
   const certViewTabs = document.getElementById("cert-view-tabs");
   const certLightboxStage = document.getElementById("cert-lightbox-stage");
   const certModalMeta = document.getElementById("cert-modal-meta");
@@ -485,44 +511,76 @@
 
   function setCertModalView(mode) {
     const cert = DATA.certificates[currentCertIdx];
-    if (!cert || !certModalImg || !certModalPhoto || !certLightboxStage) return;
-    const hasPhoto = Boolean(cert.ceremonyPhoto);
-    const activeMode = hasPhoto ? mode : "cert";
+    if (!cert || !certLightboxStage) return;
+    const photos = getCertPhotos(cert);
+    const hasPhotos = photos.length > 0;
+    const activeMode = hasPhotos ? mode : "cert";
 
-    certLightboxStage.classList.toggle("is-split", activeMode === "both");
-    certModalImg.hidden = activeMode === "photo";
-    certModalPhoto.hidden = !hasPhoto || activeMode === "cert";
+    certLightboxStage.classList.toggle("is-split", activeMode === "all" && hasPhotos);
+    certLightboxStage.classList.toggle("is-trio", activeMode === "all" && photos.length >= 2);
 
-    if (certModalRaw) {
-      certModalRaw.href = activeMode === "photo" && hasPhoto ? cert.ceremonyPhoto : cert.image;
-      certModalRaw.textContent = activeMode === "photo" && hasPhoto ? "Full Photo ↗" : "Full Image ↗";
+    if (activeMode === "all" && hasPhotos) {
+      const photoImgs = photos
+        .map(
+          (ph, i) =>
+            `<img src="${ph.src}" alt="${escapeHtml(ph.caption)}" class="${photos.length >= 2 && i === 1 ? "lightbox-wide" : ""}" />`
+        )
+        .join("");
+      certLightboxStage.innerHTML = `<img id="cert-modal-img" src="${cert.image}" alt="${escapeHtml(cert.title)} Certificate" />${photoImgs}`;
+      if (certModalRaw) {
+        certModalRaw.href = cert.image;
+        certModalRaw.textContent = "Full Image ↗";
+      }
+    } else if (activeMode.startsWith("photo-")) {
+      const pIdx = Number(activeMode.split("-")[1]) || 0;
+      const ph = photos[pIdx] || photos[0];
+      certLightboxStage.innerHTML = `<img id="cert-modal-photo" src="${ph.src}" alt="${escapeHtml(ph.caption)}" />`;
+      if (certModalRaw) {
+        certModalRaw.href = ph.src;
+        certModalRaw.textContent = "Full Photo ↗";
+      }
+    } else {
+      certLightboxStage.innerHTML = `<img id="cert-modal-img" src="${cert.image}" alt="${escapeHtml(cert.title)} Certificate" />`;
+      if (certModalRaw) {
+        certModalRaw.href = cert.image;
+        certModalRaw.textContent = "Full Image ↗";
+      }
     }
+
     certViewTabs?.querySelectorAll("[data-cert-view]").forEach((btn) => {
       btn.classList.toggle("is-active", btn.getAttribute("data-cert-view") === activeMode);
     });
   }
 
-  certViewTabs?.querySelectorAll("[data-cert-view]").forEach((btn) => {
-    btn.addEventListener("click", () => setCertModalView(btn.getAttribute("data-cert-view")));
+  certViewTabs?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cert-view]");
+    if (btn) setCertModalView(btn.getAttribute("data-cert-view"));
   });
 
   function openCertByIndex(idx) {
     if (!certModal) return;
     currentCertIdx = (idx + DATA.certificates.length) % DATA.certificates.length;
     const cert = DATA.certificates[currentCertIdx];
+    const photos = getCertPhotos(cert);
     certModalTitle.textContent = cert.title;
-    certModalImg.src = cert.image;
-    certModalImg.alt = `${cert.title} Certificate`;
-    if (certModalPhoto) {
-      if (cert.ceremonyPhoto) {
-        certModalPhoto.src = cert.ceremonyPhoto;
-        certModalPhoto.alt = cert.ceremonyCaption || `${cert.title} — Award Ceremony Photo`;
+
+    if (certViewTabs) {
+      if (photos.length > 0) {
+        const allLabel = photos.length >= 2 ? `All (${photos.length + 1})` : "Side-by-Side";
+        certViewTabs.innerHTML = [
+          `<button type="button" class="filter-chip is-active" data-cert-view="all">${allLabel}</button>`,
+          `<button type="button" class="filter-chip" data-cert-view="cert">Official Certificate</button>`,
+          ...photos.map(
+            (ph, i) => `<button type="button" class="filter-chip" data-cert-view="photo-${i}">${escapeHtml(ph.label)}</button>`
+          )
+        ].join("");
+        certViewTabs.hidden = false;
       } else {
-        certModalPhoto.hidden = true;
+        certViewTabs.hidden = true;
       }
     }
-    if (certViewTabs) certViewTabs.hidden = !cert.ceremonyPhoto;
-    setCertModalView(cert.ceremonyPhoto ? "both" : "cert");
+
+    setCertModalView(photos.length > 0 ? "all" : "cert");
     certModalMeta.textContent = `${cert.issuer} · ${cert.date} · ID: ${cert.credentialId}`;
     if (cert.verifyUrl) {
       certModalVerify.href = cert.verifyUrl;
