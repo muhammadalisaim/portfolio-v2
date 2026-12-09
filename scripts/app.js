@@ -1,214 +1,149 @@
 /* ==========================================================================
-   MUHAMMAD ALI SAIM — CLASSIC ZERO-LAG PORTFOLIO ENGINE
-   Zero WebGL · Zero Canvas · Zero Background RAF Loops · Native 120Hz Scroll
+   MUHAMMAD ALI SAIM — EDITORIAL MONOGRAPH INTERACTION ENGINE
+   Lightweight · Zero Canvas Loops · Full Light/Dark · Live PKT Clock · Modals
    ========================================================================== */
-
 (function () {
   "use strict";
 
   const DATA = window.PORTFOLIO_DATA;
   if (!DATA) return;
 
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const root = document.documentElement;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
 
   /* --------------------------------------------------------------------------
-     1. THEME TOGGLE (DARK / LIGHT)
+     1. THEME TOGGLE (MIDNIGHT PAPER DARK / LINEN PAPER LIGHT)
   -------------------------------------------------------------------------- */
   const themeBtn = document.getElementById("theme-toggle");
+  const sunIcon = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2.5" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="21.5"/><line x1="4.93" y1="4.93" x2="6.7" y2="6.7"/><line x1="17.3" y1="17.3" x2="19.07" y2="19.07"/><line x1="2.5" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="21.5" y2="12"/><line x1="4.93" y1="19.07" x2="6.7" y2="17.3"/><line x1="17.3" y1="6.7" x2="19.07" y2="4.93"/></svg>`;
+  const moonIcon = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
 
   function applyTheme(theme) {
     root.setAttribute("data-theme", theme);
-    try {
-      localStorage.setItem("mas-portfolio-theme", theme);
-    } catch (_) {}
+    try { localStorage.setItem("mas-theme", theme); } catch (_) {}
     if (themeBtn) {
-      const isLight = theme === "light";
-      themeBtn.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
-      themeBtn.setAttribute("title", isLight ? "Dark theme" : "Light theme");
-      themeBtn.innerHTML = isLight
-        ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`
-        : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
+      themeBtn.innerHTML = theme === "dark" ? sunIcon : moonIcon;
+      themeBtn.title = theme === "dark" ? "Switch to light paper" : "Switch to midnight dark";
     }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0e1327" : "#ebece8");
   }
 
   let savedTheme = "dark";
   try {
-    savedTheme = localStorage.getItem("mas-portfolio-theme") || "dark";
+    const stored = localStorage.getItem("mas-theme");
+    if (stored === "light" || stored === "dark") savedTheme = stored;
   } catch (_) {}
   applyTheme(savedTheme);
 
   themeBtn?.addEventListener("click", () => {
-    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-    applyTheme(next);
-    showToast(next === "light" ? "Light theme enabled" : "Dark theme enabled");
+    applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
   });
 
   /* --------------------------------------------------------------------------
-     2. TOAST, CLIPBOARD & MOBILE DRAWER
+     2. LIVE BAHAWALPUR (ASIA/KARACHI) LOCAL CLOCK & HERO GRAPH-PAPER SPOTLIGHT
   -------------------------------------------------------------------------- */
-  const toastEl = document.getElementById("toast");
-  let toastTimer = null;
-
-  function showToast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add("is-visible");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2400);
-  }
-
-  async function copyText(text, label) {
+  const clockEl = document.getElementById("local-clock");
+  function updateClock() {
+    if (!clockEl) return;
     try {
-      await navigator.clipboard.writeText(text);
-    } catch (_) {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      ta.remove();
-    }
-    showToast(`${label} copied to clipboard`);
-  }
-
-  document.querySelectorAll("[data-copy-value]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      copyText(btn.getAttribute("data-copy-value"), btn.getAttribute("data-copy-label") || "Value");
-    });
-  });
-
-  const menuBtn = document.getElementById("mobile-menu-btn");
-  const mobileDrawer = document.getElementById("mobile-drawer");
-  if (menuBtn && mobileDrawer) {
-    menuBtn.addEventListener("click", () => {
-      const open = mobileDrawer.classList.toggle("is-open");
-      menuBtn.setAttribute("aria-expanded", String(open));
-    });
-    mobileDrawer.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => {
-        mobileDrawer.classList.remove("is-open");
-        menuBtn.setAttribute("aria-expanded", "false");
+      const fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Karachi",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
       });
-    });
-  }
-
-  /* --------------------------------------------------------------------------
-     3. HERO SPECIALTY TYPEWRITER & INTERACTIVE TERMINAL CARD
-  -------------------------------------------------------------------------- */
-  const typedEl = document.getElementById("typed-role");
-  if (typedEl && DATA.profile.typedRoles.length) {
-    if (prefersReducedMotion) {
-      typedEl.textContent = DATA.profile.typedRoles[0];
-    } else {
-      let rIdx = 0;
-      let cIdx = DATA.profile.typedRoles[0].length;
-      let deleting = true;
-
-      const tickType = () => {
-        if (document.hidden) {
-          setTimeout(tickType, 600);
-          return;
-        }
-        const word = DATA.profile.typedRoles[rIdx];
-        if (!deleting) {
-          cIdx++;
-          typedEl.textContent = word.slice(0, cIdx);
-          if (cIdx === word.length) {
-            deleting = true;
-            setTimeout(tickType, 2400);
-            return;
-          }
-          setTimeout(tickType, 42);
-        } else {
-          cIdx--;
-          typedEl.textContent = word.slice(0, cIdx);
-          if (cIdx === 0) {
-            deleting = false;
-            rIdx = (rIdx + 1) % DATA.profile.typedRoles.length;
-            setTimeout(tickType, 260);
-            return;
-          }
-          setTimeout(tickType, 22);
-        }
-      };
-      setTimeout(tickType, 2200);
+      clockEl.textContent = fmt.format(new Date());
+    } catch (_) {
+      const now = new Date();
+      clockEl.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
     }
   }
+  updateClock();
+  setInterval(updateClock, 15000);
 
-  const termOutput = document.getElementById("hero-term-output");
-  const termCommands = {
-    whoami: `<span class="t-cmd">$ whoami</span>
-muhammad-ali-saim
-<span class="t-key">studying:</span>  BS Cyber Security @ IUB (2023 – 2027)
-<span class="t-key">intern:</span>    AI &amp; Technology Intern @ CAIPSD, IUB
-<span class="t-key">based:</span>     Bahawalpur, Punjab, Pakistan
-<span class="t-key">focus:</span>     AI SOC (LangGraph/Neo4j), EAR &amp; Zero-Trust
-<span class="t-key">status:</span>    <span class="t-ok">OPEN TO SOC &amp; AI SECURITY ROLES</span>`,
-
-    soc: `<span class="t-cmd">$ ./soc.sh --pipeline sentinelmesh</span>
-<span class="t-key">[01] Triage:</span>       ChromaDB deduplication (99.7% noise cut)
-<span class="t-key">[02] Threat Intel:</span> VirusTotal v3 + AbuseIPDB IOC enrichment
-<span class="t-key">[03] Neo4j Graph:</span>  3-hop Tier-0 blast-radius traversal
-<span class="t-key">[04] Remediation:</span>  Host quarantine &amp; WebSocket playbook
-<span class="t-ok">✓ Autonomous Containment MTTR: 0.93s</span>`,
-
-    ctf: `<span class="t-cmd">$ ./ctf.sh --profile HTB#1101018</span>
-<span class="t-ok">4th / 80 Teams</span>    HTB Cybersecurity CTF (20/20 · 100%)
-<span class="t-ok">5th / 105 Teams</span>   MCTX HTB Public CTF   (25/25 · 100%)
-<span class="t-key">13th / 139 Teams</span>  HTB SecFest'26 CTF    (23/26 · 88%)
-<span class="t-key">37 / 37 Flags</span>     Team I CAN Full Clear (34,900 PTS)
-<span class="t-dim">+ CSCTF 2026 · EC-Council AD (1 CPE) · TUCTF26 · N0V4CTF</span>`,
-
-    certs: `<span class="t-cmd">$ ./certs.sh --verified-count</span>
-<span class="t-ok">20 Official Verified Credentials:</span>
-- CCEP &amp; CNSF (Red Team Leaders Exams)
-- AMD AI League (AMD ROCm &amp; Llama)
-- CAIPSD Appreciation (AI Team Innovation)
-- 10 CTFs · 5 Contests · 3 Honors/Workshops`,
-
-    contact: `<span class="t-cmd">$ ./contact.sh</span>
-<span class="t-key">email:</span>    saimmalik4728@gmail.com
-<span class="t-key">whatsapp:</span> +92 328 7617476
-<span class="t-key">linkedin:</span> /in/muhammad-ali-saim
-<span class="t-key">github:</span>   @muhammadalisaim
-<span class="t-key">htb:</span>      ctf.hackthebox.com/user/profile/1101018`
-  };
-
-  function runHeroCommand(key) {
-    if (!termOutput || !termCommands[key]) return;
-    termOutput.innerHTML = termCommands[key];
-    document.querySelectorAll("[data-term-cmd]").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.getAttribute("data-term-cmd") === key);
-    });
+  const heroSection = document.getElementById("intro");
+  const graphPaper = document.getElementById("hero-graph-paper");
+  if (heroSection && graphPaper && !reducedMotion) {
+    let rafPending = false;
+    let mx = "72%";
+    let my = "34%";
+    heroSection.addEventListener(
+      "pointermove",
+      (e) => {
+        const rect = heroSection.getBoundingClientRect();
+        mx = `${((e.clientX - rect.left) / rect.width * 100).toFixed(1)}%`;
+        my = `${((e.clientY - rect.top) / rect.height * 100).toFixed(1)}%`;
+        if (!rafPending) {
+          rafPending = true;
+          requestAnimationFrame(() => {
+            rafPending = false;
+            graphPaper.style.setProperty("--mx", mx);
+            graphPaper.style.setProperty("--my", my);
+          });
+        }
+      },
+      { passive: true }
+    );
   }
 
-  document.querySelectorAll("[data-term-cmd]").forEach((btn) => {
-    btn.addEventListener("click", () => runHeroCommand(btn.getAttribute("data-term-cmd")));
-  });
-  runHeroCommand("whoami");
+  /* --------------------------------------------------------------------------
+     3. MOBILE DRAWER
+  -------------------------------------------------------------------------- */
+  const menuBtn = document.getElementById("mobile-menu-btn");
+  const drawer = document.getElementById("mobile-drawer");
+  function setDrawer(open) {
+    if (!drawer || !menuBtn) return;
+    drawer.hidden = !open;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "Close" : "Menu";
+  }
+  menuBtn?.addEventListener("click", () => setDrawer(drawer?.hidden));
+  drawer?.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
 
   /* --------------------------------------------------------------------------
-     4. SCROLL PROGRESS BAR & LIGHTWEIGHT SCROLL-SPY
+     4. SCROLL PROGRESS HAIRLINE, ACTIVE NAV SPY & EXPERIENCE GOLD RAIL FILL
   -------------------------------------------------------------------------- */
   const progressBar = document.getElementById("scroll-progress-bar");
-  const navAnchors = Array.from(document.querySelectorAll(".nav__links a[href^='#']"));
+  const expWrap = document.getElementById("experience-timeline-wrap");
+  const expRailFill = document.getElementById("exp-rail-fill");
+  const navAnchors = Array.from(document.querySelectorAll(".header__nav a[href^='#']"));
   let scrollQueued = false;
+
+  function onScrollFrame() {
+    scrollQueued = false;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    if (progressBar) progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+
+    if (expWrap && expRailFill) {
+      const r = expWrap.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const start = vh * 0.72;
+      const fill = Math.min(1, Math.max(0, (start - r.top) / Math.max(1, r.height)));
+      expRailFill.style.transform = `scaleY(${fill.toFixed(4)})`;
+    }
+  }
 
   window.addEventListener(
     "scroll",
     () => {
-      if (scrollQueued) return;
-      scrollQueued = true;
-      requestAnimationFrame(() => {
-        scrollQueued = false;
-        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const ratio = Math.min(1, Math.max(0, window.scrollY / max));
-        if (progressBar) progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
-      });
+      if (!scrollQueued) {
+        scrollQueued = true;
+        requestAnimationFrame(onScrollFrame);
+      }
     },
     { passive: true }
   );
+  onScrollFrame();
 
   const spySections = navAnchors.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
   if (spySections.length) {
@@ -221,82 +156,151 @@ muhammad-ali-saim
           }
         });
       },
-      { rootMargin: "-32% 0px -58% 0px" }
+      { rootMargin: "-28% 0px -60% 0px" }
     );
     spySections.forEach((sec) => spyObs.observe(sec));
   }
 
   /* --------------------------------------------------------------------------
-     5. SENTINELMESH 4-AGENT INTERACTIVE SOC DECK
+     5. SELECTED WORK (8 PRODUCTION PROJECTS IN EDITORIAL MONOGRAPH ROWS)
+  -------------------------------------------------------------------------- */
+  const projectsGrid = document.getElementById("projects-grid");
+  const workCountEl = document.getElementById("work-count");
+
+  if (projectsGrid) {
+    projectsGrid.innerHTML = DATA.projects
+      .map((p, idx) => {
+        const num = String(idx + 1).padStart(2, "0");
+        const hasImage = p.id === "sentinelmesh";
+        const keyMetrics = (p.highlights || []).slice(0, 2);
+        return `
+        <article class="work-row reveal" data-project-cat="${p.category}">
+          <div class="work-row__copy">
+            <div class="work-row__cat meta">${num} · ${escapeHtml(p.categoryLabel)} · ${escapeHtml(p.period)}</div>
+            <h3 class="work-row__title">
+              <button type="button" data-open-project="${p.id}">${escapeHtml(p.title)}</button>
+            </h3>
+            <p class="work-row__summary">${escapeHtml(p.summary)}</p>
+
+            <div class="key-numbers">
+              <div class="key-numbers__label">Key numbers &amp; outcomes</div>
+              <ul>
+                ${keyMetrics.map((m) => `<li>${escapeHtml(m)}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="work-row__stack meta">${p.stack.join(" · ")}</div>
+
+            <div class="work-row__links">
+              <button type="button" class="sweep" data-open-project="${p.id}">Read architecture →</button>
+              <a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="sweep meta">GitHub ↗</a>
+            </div>
+          </div>
+
+          <div class="poster-frame">
+            ${
+              hasImage
+                ? `<img class="poster-frame__img" src="assets/sentinelmesh.jpg" alt="${escapeHtml(p.title)} Architecture Diagram" loading="lazy" decoding="async" />`
+                : ""
+            }
+            <div class="spec-plate">
+              <div class="spec-plate__top meta">
+                <span>SPEC // ${num}</span>
+                <span class="spec-plate__badge">${escapeHtml(p.subtitle)}</span>
+              </div>
+              <p class="spec-plate__arch">${escapeHtml(p.architecture)}</p>
+              <div class="spec-plate__tags">
+                ${p.stack.slice(0, 5).map((t) => `<span class="rect-chip">${escapeHtml(t)}</span>`).join("")}
+              </div>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("");
+  }
+
+  document.querySelectorAll("[data-project-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cat = btn.getAttribute("data-project-filter");
+      document.querySelectorAll("[data-project-filter]").forEach((b) => b.classList.toggle("is-active", b === btn));
+      let visibleCount = 0;
+      document.querySelectorAll(".work-row").forEach((row) => {
+        const show = cat === "all" || row.getAttribute("data-project-cat") === cat;
+        row.hidden = !show;
+        if (show) visibleCount++;
+      });
+      if (workCountEl) workCountEl.textContent = `${visibleCount} ${visibleCount === 1 ? "project" : "projects"}`;
+    });
+  });
+
+  /* --------------------------------------------------------------------------
+     6. INTERACTIVE 4-STEP SENTINELMESH ARCHITECTURE DIAGRAM (DASHED VS SOLID)
   -------------------------------------------------------------------------- */
   const socStepsEl = document.getElementById("soc-agent-steps");
-  const socTermStatus = document.getElementById("soc-terminal-status");
-  const socTermLatency = document.getElementById("soc-terminal-latency");
-  const socTermBody = document.getElementById("soc-terminal-body");
+  const socStatusEl = document.getElementById("soc-terminal-status");
+  const socLatencyEl = document.getElementById("soc-terminal-latency");
+  const socBodyEl = document.getElementById("soc-terminal-body");
   const socAutoBtn = document.getElementById("soc-autoplay-btn");
-
   let socIdx = 0;
   let socTimer = null;
-
-  function escapeHtml(str) {
-    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  }
 
   function renderSocStage(idx) {
     socIdx = idx;
     const agent = DATA.socAgents[idx];
     if (!agent) return;
 
-    socStepsEl?.querySelectorAll(".soc-step-btn").forEach((btn, i) => {
+    socStepsEl?.querySelectorAll(".arch-step").forEach((btn, i) => {
       const active = i === idx;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-selected", String(active));
     });
 
-    if (socTermStatus) socTermStatus.textContent = agent.status;
-    if (socTermLatency) socTermLatency.textContent = `Latency: ${agent.latency}`;
-    if (socTermBody) {
+    if (socStatusEl) socStatusEl.textContent = agent.status;
+    if (socLatencyEl) socLatencyEl.textContent = `Latency: ${agent.latency}`;
+    if (socBodyEl) {
       const lines = agent.log
         .split("\n")
         .map((line) => {
           const safe = escapeHtml(line)
-            .replace(/^(\[[^\]]+\])/, `<span class="t-dim">$1</span>`)
-            .replace(/(\[[A-Z-]+\])/, `<span class="t-cmd">$1</span>`);
-          return `<div style="margin-bottom:3px">${safe}</div>`;
+            .replace(/^(\[[^\]]+\])/, `<span class="log-dim">$1</span>`)
+            .replace(/(\[[A-Z-]+\])/, `<span class="log-gold">$1</span>`);
+          return `<div>${safe}</div>`;
         })
         .join("");
 
-      socTermBody.innerHTML = `
-        <div style="margin-bottom:10px;color:#cbd5e1;font-family:var(--font-body);font-size:0.84rem">
-          <strong style="color:#ffffff">Stage ${agent.step} — ${escapeHtml(agent.name)}:</strong> ${escapeHtml(agent.summary)}
+      socBodyEl.innerHTML = `
+        <div class="arch-console__summary">
+          <strong>Stage ${escapeHtml(agent.step)} — ${escapeHtml(agent.name)}:</strong> ${escapeHtml(agent.summary)}
         </div>
         ${lines}
-        <pre class="soc-term__json">${escapeHtml(agent.payload)}</pre>
+        <pre class="arch-console__json">${escapeHtml(agent.payload)}</pre>
       `;
     }
   }
 
   if (socStepsEl) {
     socStepsEl.innerHTML = DATA.socAgents
-      .map(
-        (a, i) => `
-        <button type="button" class="soc-step-btn ${i === 0 ? "is-active" : ""}" data-agent-idx="${i}" role="tab" aria-selected="${i === 0}">
-          <span class="soc-step-btn__num">${a.step}</span>
-          <span>
-            <span class="soc-step-btn__title">${a.name}</span>
-            <span class="soc-step-btn__sub">${a.role}</span>
+      .map((a, i) => {
+        const isDashed = i === 1 || i === 2;
+        const kindLabel = isDashed ? "AI Reasoning" : "Deterministic";
+        return `
+        <button type="button" class="arch-step ${isDashed ? "arch-step--dashed" : ""} ${i === 0 ? "is-active" : ""}" data-agent-idx="${i}" role="tab" aria-selected="${i === 0}">
+          <span class="arch-step__top">
+            <span>${escapeHtml(a.step)} · ${kindLabel}</span>
+            <span>${escapeHtml(a.latency)}</span>
           </span>
-          <span class="mono" style="font-size:0.71rem;color:var(--muted2)">${a.latency}</span>
-        </button>`
-      )
+          <span class="arch-step__name">${escapeHtml(a.name)}</span>
+          <span class="arch-step__role">${escapeHtml(a.role)}</span>
+        </button>`;
+      })
       .join("");
 
-    socStepsEl.querySelectorAll(".soc-step-btn").forEach((btn) => {
+    socStepsEl.querySelectorAll(".arch-step").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (socTimer) {
           clearInterval(socTimer);
           socTimer = null;
-          if (socAutoBtn) socAutoBtn.textContent = "Simulate Pipeline";
+          if (socAutoBtn) socAutoBtn.textContent = "Simulate pipeline";
         }
         renderSocStage(Number(btn.getAttribute("data-agent-idx")));
       });
@@ -308,10 +312,10 @@ muhammad-ali-saim
     if (socTimer) {
       clearInterval(socTimer);
       socTimer = null;
-      socAutoBtn.textContent = "Simulate Pipeline";
+      socAutoBtn.textContent = "Simulate pipeline";
       return;
     }
-    socAutoBtn.textContent = "Pause Simulation";
+    socAutoBtn.textContent = "Pause simulation";
     socTimer = setInterval(() => {
       socIdx = (socIdx + 1) % DATA.socAgents.length;
       renderSocStage(socIdx);
@@ -319,91 +323,81 @@ muhammad-ali-saim
   });
 
   /* --------------------------------------------------------------------------
-     6. PROJECTS, CTF SCOREBOARD, TOOLS, 20 CERTIFICATES & TIMELINE
+     7. EXPERIENCE TIMELINE, CTF LEDGER, SKILLS & 20 CREDENTIALS VAULT
   -------------------------------------------------------------------------- */
-  const projectsGrid = document.getElementById("projects-grid");
-  if (projectsGrid) {
-    projectsGrid.innerHTML = DATA.projects
-      .map((p, idx) => {
-        const num = String(idx + 1).padStart(2, "0");
-        const badgeCls = p.category === "security" ? "badge--accent" : p.category === "ai" ? "badge--cyan" : "badge--teal";
-        return `
-        <article class="card proj-card reveal" data-project-cat="${p.category}">
+  const expTimeline = document.getElementById("experience-timeline");
+  if (expTimeline) {
+    const items = [
+      ...DATA.experience.map((e) => ({
+        date: e.period,
+        role: e.role,
+        org: e.org,
+        bullets: e.bullets
+      })),
+      {
+        date: "5+ Years",
+        role: "Owner & Head Coach — UC Official",
+        org: "Competitive Esports Organization & Multi-Bracket Operations",
+        bullets: [
+          "Recruited, coached, and led competitive rosters across high-pressure tournaments, sharpening calm tactical decision-making that transfers directly to live CTF ranges and incident response."
+        ]
+      }
+    ];
+
+    expTimeline.innerHTML = items
+      .map(
+        (item) => `
+        <li class="exp-item reveal">
+          <div class="exp-item__date meta">${escapeHtml(item.date)}</div>
           <div>
-            <div class="proj-card__top">
-              <span class="mono" style="font-size:0.72rem;color:var(--muted2)">${num} · ${p.period}</span>
-              <span class="badge ${badgeCls}">${p.categoryLabel}</span>
-            </div>
-            <h3 class="proj-card__title">${p.title}</h3>
-            <p class="proj-card__desc">${p.summary}</p>
-            <div class="chips">
-              ${p.stack.slice(0, 5).map((t) => `<span class="chip">${t}</span>`).join("")}
-            </div>
+            <h3 class="exp-item__role">${escapeHtml(item.role)}</h3>
+            <div class="exp-item__org">${escapeHtml(item.org)}</div>
+            <ul class="dash-list">
+              ${item.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
+            </ul>
           </div>
-          <div class="proj-card__foot">
-            <button type="button" class="text-link" data-open-project="${p.id}">Architecture Case Study →</button>
-            <a class="mini-btn" href="${p.repo}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
-        </article>`;
-      })
+        </li>`
+      )
       .join("");
   }
-
-  document.querySelectorAll("[data-project-filter]").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      const cat = pill.getAttribute("data-project-filter");
-      document.querySelectorAll("[data-project-filter]").forEach((p) => p.classList.toggle("is-active", p === pill));
-      document.querySelectorAll(".proj-card").forEach((el) => {
-        el.hidden = !(cat === "all" || el.getAttribute("data-project-cat") === cat);
-      });
-    });
-  });
 
   const ctfGrid = document.getElementById("ctf-grid");
   if (ctfGrid) {
     ctfGrid.innerHTML = DATA.ctfScoreboard
-      .map((c) => {
-        const badgeCls = c.pillStyle === "emerald" ? "badge--teal" : c.pillStyle === "cyan" ? "badge--cyan" : "badge--accent";
-        return `
-        <article class="card ctf-card reveal">
-          <div class="ctf-card__top">
-            <div>
-              <h3 class="ctf-card__title">${c.event}</h3>
-              <div class="ctf-card__org">${c.org}</div>
-            </div>
-            <span class="badge ${badgeCls}">${c.rank}</span>
+      .map(
+        (c) => `
+        <article class="ctf-row reveal">
+          <div>
+            <div class="ctf-row__rank meta">${escapeHtml(c.rank)}</div>
+            <div class="meta" style="font-size:0.74rem">${escapeHtml(c.date)}</div>
           </div>
           <div>
-            <div class="meter-labels">
-              <span>${c.solved}</span>
-              <span>${c.points}</span>
-            </div>
-            <div class="meter-track">
-              <div class="meter-fill" style="width:${c.percent}%"></div>
-            </div>
+            <h3 class="ctf-row__event">${escapeHtml(c.event)}</h3>
+            <div class="ctf-row__org meta">${escapeHtml(c.org)} · ${escapeHtml(c.solved)}</div>
+            <div class="ctf-bar"><div class="ctf-bar__fill" style="width:${c.percent}%"></div></div>
           </div>
-          <div class="ctf-card__foot">
-            <span class="mono">${c.date}</span>
+          <div class="ctf-row__right">
+            <span class="ctf-row__pts meta">${escapeHtml(c.points)}</span>
             ${
               c.certId
-                ? `<button type="button" class="text-link" style="font-size:0.78rem" data-open-cert="${c.certId}">Inspect Certificate →</button>`
-                : `<span class="mono" style="color:var(--teal)">100% Full Clear</span>`
+                ? `<button type="button" class="sweep meta" data-open-cert="${c.certId}">Inspect record ↗</button>`
+                : `<span class="meta">Verified Clear</span>`
             }
           </div>
-        </article>`;
-      })
+        </article>`
+      )
       .join("");
   }
 
-  const toolsGroups = document.getElementById("tools-groups");
-  if (toolsGroups) {
-    toolsGroups.innerHTML = DATA.skillGroups
+  const skillsGrid = document.getElementById("tools-groups");
+  if (skillsGrid) {
+    skillsGrid.innerHTML = DATA.skillGroups
       .map(
-        (g, idx) => `
-        <div>
-          <div class="tools-group__label">0${idx + 1} // ${g.title} — ${g.sub}</div>
-          <div class="tool-pills">
-            ${g.tags.map((tag) => `<span class="tool-pill"><span class="tool-pill__dot"></span>${tag}</span>`).join("")}
+        (g) => `
+        <div class="skill-cat reveal">
+          <h3 class="skill-cat__title">${escapeHtml(g.title)}</h3>
+          <div class="chip-wrap">
+            ${g.tags.map((t) => `<span class="rect-chip">${escapeHtml(t)}</span>`).join("")}
           </div>
         </div>`
       )
@@ -415,29 +409,29 @@ muhammad-ali-saim
     certsGrid.innerHTML = DATA.certificates
       .map(
         (cert) => `
-        <article class="card cert-card reveal" data-cert-cat="${cert.category}">
-          <button type="button" class="cert-thumb ${cert.portrait ? "cert-thumb--portrait" : ""} ${cert.ceremonyPhoto ? "cert-thumb--pair" : ""}" data-open-cert="${cert.id}" aria-label="Inspect certificate: ${cert.title}">
+        <article class="cert-card reveal" data-cert-cat="${cert.category}">
+          <button type="button" class="cert-thumb ${cert.portrait ? "cert-thumb--portrait" : ""} ${cert.ceremonyPhoto ? "cert-thumb--pair" : ""}" data-open-cert="${cert.id}" aria-label="Inspect credential: ${escapeHtml(cert.title)}">
             ${
               cert.ceremonyPhoto
-                ? `<span class="cert-thumb__pane"><img src="${cert.image}" alt="${cert.title} — ${cert.issuer}" loading="lazy" decoding="async" /></span>
-                   <span class="cert-thumb__pane cert-thumb__pane--photo"><img src="${cert.ceremonyPhoto}" alt="${cert.ceremonyCaption || cert.title + " Ceremony Photo"}" loading="lazy" decoding="async" /></span>
+                ? `<span class="cert-thumb__pane"><img src="${cert.image}" alt="${escapeHtml(cert.title)} — ${escapeHtml(cert.issuer)}" loading="lazy" decoding="async" /></span>
+                   <span class="cert-thumb__pane cert-thumb__pane--photo"><img src="${cert.ceremonyPhoto}" alt="${escapeHtml(cert.ceremonyCaption || cert.title)}" loading="lazy" decoding="async" /></span>
                    <span class="cert-thumb__tag">Cert + Photo ↗</span>`
-                : `<img src="${cert.image}" alt="${cert.title} — ${cert.issuer}" loading="lazy" decoding="async" />
-                   <span class="cert-thumb__tag">Expand ↗</span>`
+                : `<img src="${cert.image}" alt="${escapeHtml(cert.title)} — ${escapeHtml(cert.issuer)}" loading="lazy" decoding="async" />
+                   <span class="cert-thumb__tag">Inspect ↗</span>`
             }
           </button>
           <div class="cert-body">
             <div>
-              <div class="cert-issuer">${cert.issuer}</div>
-              <h3 class="cert-title">${cert.title}</h3>
-              <p class="cert-desc">${cert.detail}</p>
+              <div class="cert-issuer">${escapeHtml(cert.issuer)}</div>
+              <h3 class="cert-title">${escapeHtml(cert.title)}</h3>
+              <p class="cert-desc">${escapeHtml(cert.detail)}</p>
             </div>
             <div class="cert-foot">
-              <span>${cert.date}</span>
+              <span>${escapeHtml(cert.date)}</span>
               ${
                 cert.verifyUrl
-                  ? `<a class="text-link" style="font-size:0.75rem" href="${cert.verifyUrl}" target="_blank" rel="noopener noreferrer">Verify ↗</a>`
-                  : `<span style="color:var(--teal)">Official Record</span>`
+                  ? `<a class="sweep" style="color:var(--ink)" href="${cert.verifyUrl}" target="_blank" rel="noopener noreferrer">Verify ↗</a>`
+                  : `<span style="color:var(--pyrite)">Official Record</span>`
               }
             </div>
           </div>
@@ -446,10 +440,10 @@ muhammad-ali-saim
       .join("");
   }
 
-  document.querySelectorAll("[data-cert-filter]").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      const cat = pill.getAttribute("data-cert-filter");
-      document.querySelectorAll("[data-cert-filter]").forEach((p) => p.classList.toggle("is-active", p === pill));
+  document.querySelectorAll("[data-cert-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const cat = btn.getAttribute("data-cert-filter");
+      document.querySelectorAll("[data-cert-filter]").forEach((b) => b.classList.toggle("is-active", b === btn));
       document.querySelectorAll(".cert-card").forEach((card) => {
         card.hidden = !(cat === "all" || card.getAttribute("data-cert-cat") === cat);
       });
@@ -459,81 +453,24 @@ muhammad-ali-saim
   const gdevList = document.getElementById("gdev-badges-list");
   if (gdevList) {
     gdevList.innerHTML = DATA.googleDevBadges
-      .map(
-        (b) => `
-        <span class="tool-pill" style="padding:8px 13px;font-size:0.79rem">
-          <span class="tool-pill__dot"></span>
-          <span>${b.name}</span>
-          <span class="mono" style="font-size:0.68rem;color:var(--muted2)">${b.date}</span>
-        </span>`
-      )
+      .map((b) => `<span class="rect-chip">${escapeHtml(b.name)} · <span class="meta" style="margin-left:4px;font-size:0.72rem">${escapeHtml(b.date)}</span></span>`)
       .join("");
   }
 
   const extraCreds = document.getElementById("extra-creds-list");
   if (extraCreds) {
-    extraCreds.innerHTML = DATA.additionalCredentials.map((item) => `<li>${item}</li>`).join("");
-  }
-
-  const expTimeline = document.getElementById("experience-timeline");
-  if (expTimeline) {
-    const timelineItems = [
-      ...DATA.experience.map((e) => ({
-        title: e.role,
-        org: e.org,
-        date: e.period,
-        bullets: e.bullets
-      })),
-      {
-        title: "BS Cyber Security",
-        org: "The Islamia University of Bahawalpur (IUB) · Faculty of Computing",
-        date: "2023 – 2027",
-        bullets: [
-          "Focused on network defense, threat intelligence, digital forensics, cryptography, and autonomous AI security systems."
-        ]
-      },
-      {
-        title: "Owner & Head Coach — UC Official",
-        org: "Competitive Esports Organization & Tournament Operations",
-        date: "5+ Years",
-        bullets: [
-          "Recruited, coached, and led competitive rosters while organizing multi-bracket tournaments, building calm tactical leadership under pressure."
-        ]
-      }
-    ];
-
-    expTimeline.innerHTML = timelineItems
-      .map(
-        (item) => `
-        <article class="t-card">
-          <div class="t-card__head">
-            <h3 class="t-card__title">${item.title}</h3>
-            <span class="t-card__date">${item.date}</span>
-          </div>
-          <div class="t-card__org">${item.org}</div>
-          <ul class="clean-list">
-            ${item.bullets.map((b) => `<li>${b}</li>`).join("")}
-          </ul>
-        </article>`
-      )
-      .join("");
+    extraCreds.innerHTML = DATA.additionalCredentials.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
   }
 
   const contactSocials = document.getElementById("contact-socials");
   if (contactSocials) {
     contactSocials.innerHTML = DATA.platforms
-      .map(
-        (p) => `
-        <a class="social-pill" href="${p.url}" target="_blank" rel="noopener noreferrer" title="${p.name} — ${p.handle}">
-          ${p.svg}
-          <span>${p.name}</span>
-        </a>`
-      )
+      .map((p) => `<a href="${p.url}" target="_blank" rel="noopener noreferrer" class="sweep">${escapeHtml(p.name)}</a>`)
       .join("");
   }
 
   /* --------------------------------------------------------------------------
-     7. MODALS: CERTIFICATE LIGHTBOX, PROJECT CASE STUDY & ⌘K SEARCH
+     8. MODALS: CREDENTIAL LIGHTBOX (SIDE-BY-SIDE PHOTO), CASE STUDY & ⌘K SEARCH
   -------------------------------------------------------------------------- */
   const certModal = document.getElementById("cert-modal");
   const certModalTitle = document.getElementById("cert-modal-title");
@@ -584,9 +521,7 @@ muhammad-ali-saim
         certModalPhoto.hidden = true;
       }
     }
-    if (certViewTabs) {
-      certViewTabs.hidden = !cert.ceremonyPhoto;
-    }
+    if (certViewTabs) certViewTabs.hidden = !cert.ceremonyPhoto;
     setCertModalView(cert.ceremonyPhoto ? "both" : "cert");
     certModalMeta.textContent = `${cert.issuer} · ${cert.date} · ID: ${cert.credentialId}`;
     if (cert.verifyUrl) {
@@ -609,159 +544,172 @@ muhammad-ali-saim
     if (!p || !projectModal) return;
     projectModalTitle.textContent = p.title;
     projectModalBody.innerHTML = `
-      <div style="padding:20px 22px;display:flex;flex-direction:column;gap:16px">
+      <div style="padding:22px;display:flex;flex-direction:column;gap:18px">
         <div>
-          <span class="mono" style="font-size:0.73rem;color:var(--accent2)">${p.period} · ${p.categoryLabel}</span>
-          <h4 style="font-family:var(--font-display);font-size:1.15rem;margin-top:4px">${p.subtitle}</h4>
+          <div class="meta" style="color:var(--pyrite)">${escapeHtml(p.period)} · ${escapeHtml(p.categoryLabel)}</div>
+          <h4 style="font-family:var(--font-serif);font-size:1.35rem;font-weight:400;margin-top:4px">${escapeHtml(p.subtitle)}</h4>
         </div>
-        <p style="color:var(--muted)">${p.summary}</p>
-        <div style="padding:14px 16px;border-radius:10px;background:var(--bg);border:1px solid var(--line)">
-          <div class="mono" style="font-size:0.69rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted2);margin-bottom:6px">System Architecture &amp; Security Controls</div>
-          <p style="font-size:0.88rem">${p.architecture}</p>
+        <p style="color:var(--muted)">${escapeHtml(p.summary)}</p>
+        <div style="padding:14px 16px;border-radius:4px;background:var(--wash);border:1px solid var(--rule)">
+          <div class="meta" style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--pyrite);margin-bottom:6px">System Architecture &amp; Controls</div>
+          <p style="font-size:0.9rem">${escapeHtml(p.architecture)}</p>
         </div>
         <div>
-          <div class="mono" style="font-size:0.69rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted2);margin-bottom:8px">Key Deliverables</div>
-          <ul class="clean-list">${p.highlights.map((h) => `<li>${h}</li>`).join("")}</ul>
+          <div class="meta" style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Key Deliverables</div>
+          <ul class="dash-list">${p.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>
         </div>
-        <div class="chips">${p.stack.map((t) => `<span class="chip">${t}</span>`).join("")}</div>
-      </div>
-    `;
+        <div class="chip-wrap">${p.stack.map((t) => `<span class="rect-chip">${escapeHtml(t)}</span>`).join("")}</div>
+      </div>`;
     projectModalRepo.href = p.repo;
     projectModal.hidden = false;
     document.body.style.overflow = "hidden";
   }
 
-  document.addEventListener("click", (e) => {
-    const projBtn = e.target.closest("[data-open-project]");
-    if (projBtn) {
-      openProjectModal(projBtn.getAttribute("data-open-project"));
-      return;
+  const cmdModal = document.getElementById("cmd-modal");
+  const cmdInput = document.getElementById("cmd-input");
+  const cmdList = document.getElementById("cmd-list");
+  let cmdMatches = [];
+  let cmdActiveIdx = 0;
+
+  const cmdItems = [
+    { label: "Jump to Selected Work (8 Projects)", meta: "Section", run: () => document.querySelector("#work")?.scrollIntoView() },
+    { label: "Jump to About & AI SOC Architecture", meta: "Section", run: () => document.querySelector("#about")?.scrollIntoView() },
+    { label: "Jump to Experience", meta: "Section", run: () => document.querySelector("#experience")?.scrollIntoView() },
+    { label: "Jump to CTF Operations", meta: "Section", run: () => document.querySelector("#ctf")?.scrollIntoView() },
+    { label: "Jump to Skills", meta: "Section", run: () => document.querySelector("#skills")?.scrollIntoView() },
+    { label: "Jump to Education & 20 Credentials", meta: "Section", run: () => document.querySelector("#credentials")?.scrollIntoView() },
+    { label: "Jump to Contact", meta: "Section", run: () => document.querySelector("#contact")?.scrollIntoView() },
+    { label: "Download Official CV (PDF)", meta: "Download", run: () => { const a = document.createElement("a"); a.href = "assets/Muhammad_Ali_Saim_CV.pdf"; a.download = "Muhammad_Ali_Saim_CV.pdf"; a.click(); } },
+    { label: "Toggle Dark / Light Paper Theme", meta: "Theme", run: () => themeBtn?.click() },
+    ...DATA.projects.map((p) => ({ label: `Project: ${p.title}`, meta: p.categoryLabel, run: () => openProjectModal(p.id) })),
+    ...DATA.certificates.map((c, idx) => ({ label: `Credential: ${c.title}`, meta: c.issuer, run: () => openCertByIndex(idx) })),
+    ...DATA.platforms.map((pl) => ({ label: `Open ${pl.name} (${pl.handle})`, meta: "External ↗", run: () => window.open(pl.url, "_blank", "noopener,noreferrer") }))
+  ];
+
+  function renderCmdList(query) {
+    const q = (query || "").trim().toLowerCase();
+    cmdMatches = cmdItems.filter((item) => !q || item.label.toLowerCase().includes(q) || item.meta.toLowerCase().includes(q)).slice(0, 14);
+    cmdActiveIdx = 0;
+    if (!cmdList) return;
+    cmdList.innerHTML = cmdMatches.length
+      ? cmdMatches
+          .map(
+            (item, i) => `
+            <button type="button" class="cmd-item ${i === 0 ? "is-selected" : ""}" data-cmd-idx="${i}">
+              <span>${escapeHtml(item.label)}</span>
+              <span class="meta" style="font-size:0.72rem">${escapeHtml(item.meta)}</span>
+            </button>`
+          )
+          .join("")
+      : `<div class="meta" style="padding:18px;text-align:center">No matching records.</div>`;
+  }
+
+  function closeAllModals() {
+    [certModal, projectModal, cmdModal].forEach((m) => { if (m) m.hidden = true; });
+    document.body.style.overflow = "";
+  }
+
+  function openCmdPalette() {
+    if (!cmdModal) return;
+    closeAllModals();
+    cmdModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    if (cmdInput) {
+      cmdInput.value = "";
+      renderCmdList("");
+      setTimeout(() => cmdInput.focus(), 20);
     }
-    const certBtn = e.target.closest("[data-open-cert]");
-    if (certBtn) {
-      const idx = DATA.certificates.findIndex((c) => c.id === certBtn.getAttribute("data-open-cert"));
-      if (idx !== -1) openCertByIndex(idx);
-    }
+  }
+
+  document.getElementById("cmd-trigger")?.addEventListener("click", openCmdPalette);
+  cmdInput?.addEventListener("input", (e) => renderCmdList(e.target.value));
+  cmdList?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cmd-idx]");
+    if (!btn) return;
+    const item = cmdMatches[Number(btn.getAttribute("data-cmd-idx"))];
+    closeAllModals();
+    if (item) item.run();
   });
 
   document.getElementById("cert-prev-btn")?.addEventListener("click", () => openCertByIndex(currentCertIdx - 1));
   document.getElementById("cert-next-btn")?.addEventListener("click", () => openCertByIndex(currentCertIdx + 1));
 
-  // Quick Command Palette
-  const cmdModal = document.getElementById("cmd-modal");
-  const cmdInput = document.getElementById("cmd-input");
-  const cmdList = document.getElementById("cmd-list");
-  const cmdTrigger = document.getElementById("cmd-trigger");
-
-  const actions = [
-    { label: "Download Official Resume / CV (PDF)", cat: "Resume", run: () => window.open(DATA.profile.cvPath, "_blank") },
-    { label: "Copy Email (saimmalik4728@gmail.com)", cat: "Contact", run: () => copyText(DATA.profile.email, "Email") },
-    { label: "Toggle Dark / Light Theme", cat: "Theme", run: () => themeBtn?.click() },
-    ...DATA.platforms.map((p) => ({ label: `Open ${p.name} (${p.handle})`, cat: "Profile", run: () => window.open(p.url, "_blank", "noopener") })),
-    ...DATA.projects.map((p) => ({ label: `Project: ${p.title}`, cat: "Case Study", run: () => openProjectModal(p.id) })),
-    ...DATA.certificates.map((c, idx) => ({ label: `Credential: ${c.title}`, cat: c.issuer, run: () => openCertByIndex(idx) }))
-  ];
-
-  let filteredActions = actions;
-  let cmdSel = 0;
-
-  function renderCmds() {
-    if (!cmdList) return;
-    if (!filteredActions.length) {
-      cmdList.innerHTML = `<div style="padding:18px;text-align:center;color:var(--muted2);font-size:0.84rem">No matches found.</div>`;
+  document.addEventListener("click", (e) => {
+    const openCertEl = e.target.closest("[data-open-cert]");
+    if (openCertEl) {
+      const idx = DATA.certificates.findIndex((c) => c.id === openCertEl.getAttribute("data-open-cert"));
+      if (idx >= 0) openCertByIndex(idx);
       return;
     }
-    cmdList.innerHTML = filteredActions
-      .map(
-        (item, idx) => `
-        <button type="button" class="cmd-item ${idx === cmdSel ? "is-selected" : ""}" data-cmd-idx="${idx}">
-          <span>${item.label}</span>
-          <span class="mono" style="font-size:0.68rem;color:var(--muted2)">${item.cat}</span>
-        </button>`
-      )
-      .join("");
-  }
-
-  function openCmdModal() {
-    if (!cmdModal) return;
-    cmdModal.hidden = false;
-    document.body.style.overflow = "hidden";
-    cmdInput.value = "";
-    filteredActions = actions;
-    cmdSel = 0;
-    renderCmds();
-    setTimeout(() => cmdInput.focus(), 20);
-  }
-
-  function closeAllModals() {
-    [certModal, projectModal, cmdModal].forEach((m) => {
-      if (m) m.hidden = true;
-    });
-    document.body.style.overflow = "";
-  }
-
-  cmdTrigger?.addEventListener("click", openCmdModal);
-  cmdInput?.addEventListener("input", () => {
-    const q = cmdInput.value.trim().toLowerCase();
-    filteredActions = actions.filter((a) => a.label.toLowerCase().includes(q) || a.cat.toLowerCase().includes(q));
-    cmdSel = 0;
-    renderCmds();
+    const openProjEl = e.target.closest("[data-open-project]");
+    if (openProjEl) {
+      openProjectModal(openProjEl.getAttribute("data-open-project"));
+      return;
+    }
+    if (e.target.closest("[data-close-modal]") || e.target.classList.contains("modal-backdrop")) {
+      closeAllModals();
+      return;
+    }
+    const copyEl = e.target.closest("[data-copy-value]");
+    if (copyEl) {
+      const val = copyEl.getAttribute("data-copy-value");
+      const label = copyEl.getAttribute("data-copy-label") || "Value";
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(val).then(() => showToast(`${label} copied: ${val}`)).catch(() => showToast(val));
+      } else {
+        showToast(val);
+      }
+    }
   });
-  cmdList?.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-cmd-idx]");
-    if (!btn) return;
-    const item = filteredActions[Number(btn.getAttribute("data-cmd-idx"))];
-    closeAllModals();
-    item?.run();
-  });
-
-  document.querySelectorAll("[data-close-modal]").forEach((btn) => btn.addEventListener("click", closeAllModals));
-  document.querySelectorAll(".modal-backdrop").forEach((b) =>
-    b.addEventListener("click", (e) => {
-      if (e.target === b) closeAllModals();
-    })
-  );
 
   document.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       if (cmdModal && !cmdModal.hidden) closeAllModals();
-      else openCmdModal();
+      else openCmdPalette();
       return;
     }
     if (e.key === "Escape") {
       closeAllModals();
+      setDrawer(false);
       return;
     }
     if (certModal && !certModal.hidden) {
       if (e.key === "ArrowLeft") openCertByIndex(currentCertIdx - 1);
       if (e.key === "ArrowRight") openCertByIndex(currentCertIdx + 1);
-      return;
     }
-    if (cmdModal && !cmdModal.hidden && filteredActions.length) {
-      if (e.key === "ArrowDown") {
+    if (cmdModal && !cmdModal.hidden && cmdMatches.length) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
-        cmdSel = (cmdSel + 1) % filteredActions.length;
-        renderCmds();
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        cmdSel = (cmdSel - 1 + filteredActions.length) % filteredActions.length;
-        renderCmds();
+        cmdActiveIdx = (cmdActiveIdx + (e.key === "ArrowDown" ? 1 : -1) + cmdMatches.length) % cmdMatches.length;
+        cmdList?.querySelectorAll(".cmd-item").forEach((el, i) => el.classList.toggle("is-selected", i === cmdActiveIdx));
       } else if (e.key === "Enter") {
         e.preventDefault();
-        const chosen = filteredActions[cmdSel];
+        const item = cmdMatches[cmdActiveIdx];
         closeAllModals();
-        chosen?.run();
+        if (item) item.run();
       }
     }
   });
 
   /* --------------------------------------------------------------------------
-     8. ONCE-ONLY SCROLL REVEAL (ZERO CONTINUOUS ANIMATION COST)
+     9. TOAST & ONCE-ONLY SCROLL REVEALS
   -------------------------------------------------------------------------- */
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 2600);
+  }
+
   const revealEls = document.querySelectorAll(".reveal");
-  if (revealEls.length && !prefersReducedMotion && "IntersectionObserver" in window) {
-    const rObs = new IntersectionObserver(
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+  } else {
+    const revObs = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -770,17 +718,8 @@ muhammad-ali-saim
           }
         });
       },
-      { threshold: 0.04, rootMargin: "0px 0px 40px 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -30px 0px" }
     );
-    revealEls.forEach((el) => rObs.observe(el));
-
-    document.querySelectorAll("a[href^='#']").forEach((a) => {
-      a.addEventListener("click", () => {
-        const target = document.querySelector(a.getAttribute("href"));
-        if (target) target.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
-      });
-    });
-  } else {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
+    revealEls.forEach((el) => revObs.observe(el));
   }
 })();

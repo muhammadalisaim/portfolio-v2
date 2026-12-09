@@ -4,20 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Muhammad Ali Saim — Cybersecurity, SOC Automation &amp; AI Security Engineer</title>
-  <meta name="description" content="Official portfolio of Muhammad Ali Saim — BS Cyber Security Scholar at IUB, AI &amp; Technology Intern at CAIPSD, Top #4 &amp; #5 Hack The Box CTF Player, and Builder of Autonomous Multi-Agent SOC Systems." />
+  <meta name="description" content="Editorial technical portfolio of Muhammad Ali Saim — BS Cyber Security Scholar at IUB, AI &amp; Technology Intern at CAIPSD, Top #4 &amp; #5 Hack The Box CTF Player, and Architect of SentinelMesh 4-Agent AI SOC." />
   <meta name="author" content="Muhammad Ali Saim" />
-  <meta name="theme-color" content="#04060c" />
+  <meta name="theme-color" content="#0e1327" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Muhammad Ali Saim — Cybersecurity, SOC Automation &amp; AI Engineering" />
-  <meta property="og:description" content="Autonomous Multi-Agent AI SOC (SentinelMesh), Anti-Spoofing Biometrics (FaceAttend), Top #4 &amp; #5 HTB CTF Finishes, &amp; 20 Verified Credentials." />
+  <meta property="og:title" content="Muhammad Ali Saim — Cybersecurity, SOC Automation &amp; AI Security Engineer" />
+  <meta property="og:description" content="Autonomous Multi-Agent AI SOC (SentinelMesh), Anti-Spoofing Biometrics (FaceAttend), Top #4 &amp; #5 Hack The Box Finishes, &amp; 20 Verified Credentials." />
   <meta property="og:image" content="assets/portrait.jpg" />
 
   <link rel="icon" type="image/png" href="assets/favicon.png" />
 
+  <!-- Editorial Monograph Typography: Newsreader · Schibsted Grotesk · IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles/main.css" />
 
@@ -45,530 +46,521 @@
   </script>
 </head>
 <body>
-  <!-- Fixed 3px Scroll Progress Line -->
+  <!-- Subtle Paper Grain Texture Layer -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Hairline Top Scroll Progress Rule -->
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
   </div>
 
-  <!-- Minimal Fixed 66px Navbar -->
-  <header class="nav">
-    <div class="wrap nav__inner">
-      <a href="#top" class="logo" aria-label="Muhammad Ali Saim — Home">
-        <span class="logo__mark">
-          <img src="assets/logo-mas.png" alt="MAS Logo" width="44" height="23" />
+  <!-- ======================================================================
+       STICKY EDITORIAL HEADER (65px · SOLID PAPER · HAIRLINE BOTTOM RULE)
+  ======================================================================= -->
+  <header class="site-header">
+    <div class="page-wrap header__inner">
+      <a href="#intro" class="brand" aria-label="Muhammad Ali Saim — Home">
+        <span class="brand__mark" aria-hidden="true">
+          <img src="assets/logo-mas.png" alt="" width="34" height="18" />
         </span>
-        <span>MUHAMMAD ALI <span class="logo__suffix">// SOC</span></span>
+        <span class="brand__name">Muhammad Ali Saim</span>
       </a>
 
-      <nav class="nav__links" aria-label="Primary Navigation">
-        <a href="#about">About</a>
-        <a href="#soc-lab">AI SOC</a>
-        <a href="#projects">Projects</a>
-        <a href="#ctf">CTF Ops</a>
-        <a href="#tools">Tools</a>
-        <a href="#credentials">Credentials</a>
-        <a href="#experience">Experience</a>
-      </nav>
+      <div class="header__right">
+        <nav class="header__nav" aria-label="Primary Navigation">
+          <a href="#work" class="nav-link">Work</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#experience" class="nav-link">Experience</a>
+          <a href="#ctf" class="nav-link">CTF Ops</a>
+          <a href="#skills" class="nav-link">Skills</a>
+          <a href="#credentials" class="nav-link">Credentials</a>
+          <a href="#contact" class="nav-link">Contact</a>
+          <a href="assets/Muhammad_Ali_Saim_CV.pdf" download="Muhammad_Ali_Saim_CV.pdf" class="nav-link nav-link--resume">Résumé</a>
+        </nav>
 
-      <div class="nav__actions">
-        <a href="#contact" class="btn btn--primary btn--sm nav-cta-desktop">Hire / Contact →</a>
-        <button type="button" class="icon-btn" id="cmd-trigger" title="Quick Search (⌘K / Ctrl+K)" aria-label="Open Quick Search">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        </button>
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme"></button>
-        <button type="button" class="menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
-          <span class="menu-btn__label">Menu</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
-        </button>
+        <div class="header__controls">
+          <button type="button" class="icon-btn" id="cmd-trigger" title="Quick Search (⌘K / Ctrl+K)" aria-label="Quick Search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.4" y2="16.4"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="theme-toggle" data-theme-toggle aria-label="Toggle dark or light theme"></button>
+          <button type="button" class="menu-toggle" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">Menu</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <div class="mobile-drawer" id="mobile-drawer">
-    <div class="mobile-drawer__grid">
-      <a href="#about">About</a>
-      <a href="#soc-lab">AI SOC Deck</a>
-      <a href="#projects">Projects (8)</a>
-      <a href="#ctf">CTF Scoreboard</a>
-      <a href="#tools">Tools &amp; Stack</a>
-      <a href="#credentials">Credentials (20)</a>
+  <!-- Editorial Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="page-wrap mobile-drawer__inner">
+      <a href="#work">Selected work</a>
+      <a href="#about">About &amp; AI SOC</a>
       <a href="#experience">Experience</a>
-      <a href="#contact">Hire / Contact →</a>
+      <a href="#ctf">CTF Operations</a>
+      <a href="#skills">Skills</a>
+      <a href="#credentials">Education &amp; Credentials (20)</a>
+      <a href="#contact">Contact</a>
+      <a href="assets/Muhammad_Ali_Saim_CV.pdf" download="Muhammad_Ali_Saim_CV.pdf">Download Résumé ↓</a>
     </div>
   </div>
 
   <main id="top">
     <!-- ======================================================================
-         01 // HERO + INTERACTIVE CLI TERMINAL CARD
+         01 // HERO (ASYMMETRIC 12-COL · CURSOR GRAPH-PAPER · 4:5 PORTRAIT + SEAL)
     ======================================================================= -->
-    <section class="hero">
-      <div class="hero__ambient" aria-hidden="true">
-        <span class="hero-orb hero-orb--crimson"></span>
-        <span class="hero-orb hero-orb--cyan"></span>
-        <span class="hero-grid-bg"></span>
-        <span class="hero-scan-line"></span>
-      </div>
-      <div class="wrap">
-        <div class="hero__grid">
-          <div>
-            <div class="status-pill">
-              <span class="status-pill__dot" aria-hidden="true"></span>
-              <span>Open to SOC, Threat Detection &amp; AI Security Roles</span>
-            </div>
+    <section id="intro" class="hero">
+      <div class="graph-paper" id="hero-graph-paper" aria-hidden="true"></div>
 
-            <h1 class="hero__title">Muhammad Ali Saim</h1>
+      <div class="page-wrap hero__grid">
+        <div class="hero__copy">
+          <div class="hero__eyebrow settle" style="--i:0">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span class="meta">AI &amp; Technology Intern at CAIPSD, IUB <span class="eyebrow-sep">/</span> Bahawalpur, Pakistan, <span id="local-clock" data-clock>--:--</span> local time</span>
+          </div>
 
-            <div class="hero__role" aria-live="polite">
-              <span id="typed-role">SOC Automation &amp; Threat Detection</span><span class="hero__caret" aria-hidden="true"></span>
-            </div>
+          <p class="hero__lead-name settle" style="--i:1">Muhammad Ali Saim, cybersecurity &amp; AI engineer</p>
 
-            <p class="hero__tagline">Security operations, engineered as reliable software.</p>
+          <h1 class="hero__display" aria-label="I build AI defense systems verified before they're trusted.">
+            <span class="word" style="--w:0"><span>I</span></span>
+            <span class="word" style="--w:1"><span>build</span></span>
+            <span class="word" style="--w:2"><span>AI</span></span>
+            <span class="word" style="--w:3"><span>defense</span></span>
+            <span class="word" style="--w:4"><span>systems</span></span>
+            <span class="word" style="--w:5"><span>verified</span></span>
+            <span class="word" style="--w:6"><span>before</span></span>
+            <span class="word" style="--w:7"><span>they’re</span></span>
+            <span class="word" style="--w:8"><span>trusted.</span></span>
+          </h1>
 
-            <p class="hero__bio">
-              I architect <strong>multi-agent LangGraph AI SOC pipelines</strong>, <strong>EAR eye-liveness anti-spoofing systems</strong>, and <strong>security-hardened enterprise platforms</strong> validated by multiple <strong>Top #4 &amp; #5 Hack The Box CTF finishes</strong> with 100% challenge solve rates.
-            </p>
+          <p class="hero__sub settle" style="--i:3">
+            I architect multi-agent LangGraph AI SOC pipelines, EAR eye-liveness anti-spoofing systems, and security-hardened enterprise platforms validated by multiple Top #4 &amp; #5 Hack The Box CTF finishes with 100% challenge solve rates.
+          </p>
 
-            <div class="hero__ctas">
-              <a href="https://www.linkedin.com/in/muhammad-ali-saim/" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-                <span>Connect on LinkedIn →</span>
-              </a>
-              <a href="https://github.com/muhammadalisaim?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
-                <span>View GitHub</span>
-              </a>
-              <a href="assets/Muhammad_Ali_Saim_CV.pdf" download="Muhammad_Ali_Saim_CV.pdf" class="btn btn--ghost">
-                <span>Download CV ↓</span>
-              </a>
+          <div class="hero__actions settle" style="--i:4">
+            <a href="#work" class="btn btn--solid">View work</a>
+            <a href="#contact" class="btn btn--outline">Get in touch</a>
+            <a href="assets/Muhammad_Ali_Saim_CV.pdf" download="Muhammad_Ali_Saim_CV.pdf" class="hero__cv-link sweep meta">Download CV ↓</a>
+          </div>
+        </div>
+
+        <div class="hero__portrait-col settle" style="--i:2">
+          <div class="portrait-wrap">
+            <figure class="portrait-frame unveil">
+              <img src="assets/portrait.jpg" alt="Muhammad Ali Saim" width="900" height="1125" fetchpriority="high" />
+            </figure>
+
+            <!-- Rotating Monogram Editorial Seal -->
+            <div class="monogram-seal" aria-hidden="true">
+              <svg class="monogram-seal__ring" viewBox="0 0 120 120" width="112" height="112">
+                <defs>
+                  <path id="seal-circle-path" d="M 60, 60 m -44, 0 a 44,44 0 1,1 88,0 a 44,44 0 1,1 -88,0" />
+                </defs>
+                <text class="monogram-seal__text">
+                  <textPath href="#seal-circle-path" startOffset="0%">ai soc · threat intel · zero-trust · ctf ops · </textPath>
+                </text>
+              </svg>
+              <span class="monogram-seal__center">MAS</span>
             </div>
           </div>
 
-          <!-- Interactive Classic Terminal Window -->
-          <div class="term-card" aria-label="Interactive Security Profile Terminal">
-            <div class="term-card__bar">
-              <span class="term-dot" style="background:#ff5f56"></span>
-              <span class="term-dot" style="background:#ffbd2e"></span>
-              <span class="term-dot" style="background:#27c93f"></span>
-              <span class="term-card__title">mas@sentinelmesh-soc: ~</span>
-            </div>
-            <div class="term-card__body">
-              <div class="term-output" id="hero-term-output" aria-live="polite"></div>
-              <div>
-                <div class="term-pills" id="hero-term-pills" role="tablist" aria-label="Terminal Commands">
-                  <button type="button" class="term-pill is-active" data-term-cmd="whoami">whoami</button>
-                  <button type="button" class="term-pill" data-term-cmd="soc">./soc.sh</button>
-                  <button type="button" class="term-pill" data-term-cmd="ctf">./ctf.sh</button>
-                  <button type="button" class="term-pill" data-term-cmd="certs">./certs.sh</button>
-                  <button type="button" class="term-pill" data-term-cmd="contact">./contact.sh</button>
-                </div>
-                <div class="term-hint">click a command to run it</div>
-              </div>
-            </div>
-          </div>
+          <div class="portrait-caption meta">Muhammad Ali Saim, Bahawalpur</div>
         </div>
       </div>
     </section>
 
-    <!-- Calm Horizontal Ticker -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker__track">
-        <div class="ticker__group">
-          <span>SentinelMesh 4-Agent AI SOC</span><span class="ticker__sep">◆</span>
-          <span>Hack The Box #4 &amp; #5 (100% Clear)</span><span class="ticker__sep">◆</span>
-          <span>LangGraph + Neo4j Blast Radius</span><span class="ticker__sep">◆</span>
-          <span>CCEP &amp; CNSF Certified</span><span class="ticker__sep">◆</span>
-          <span>AMD AI League (ROCm &amp; Llama)</span><span class="ticker__sep">◆</span>
-          <span>EAR Biometric Anti-Spoofing</span><span class="ticker__sep">◆</span>
-          <span>4-Tier Zero-Trust RBAC</span><span class="ticker__sep">◆</span>
-          <span>20 Verified Credentials</span><span class="ticker__sep">◆</span>
+    <!-- ======================================================================
+         02 // EDITORIAL ITALIC SERIF MARQUEE WITH PYRITE DIAMONDS
+    ======================================================================= -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>LangGraph</span><i class="diamond"></i>
+          <span>SentinelMesh AI SOC</span><i class="diamond"></i>
+          <span>Neo4j Blast Radius</span><i class="diamond"></i>
+          <span>ChromaDB</span><i class="diamond"></i>
+          <span>Hack The Box #4 &amp; #5</span><i class="diamond"></i>
+          <span>EAR Biometric Liveness</span><i class="diamond"></i>
+          <span>FastAPI</span><i class="diamond"></i>
+          <span>4-Tier Zero-Trust RBAC</span><i class="diamond"></i>
+          <span>VirusTotal &amp; AbuseIPDB</span><i class="diamond"></i>
+          <span>Splunk SIEM</span><i class="diamond"></i>
+          <span>AMD ROCm &amp; Llama</span><i class="diamond"></i>
+          <span>Docker Compose</span><i class="diamond"></i>
         </div>
-        <div class="ticker__group">
-          <span>SentinelMesh 4-Agent AI SOC</span><span class="ticker__sep">◆</span>
-          <span>Hack The Box #4 &amp; #5 (100% Clear)</span><span class="ticker__sep">◆</span>
-          <span>LangGraph + Neo4j Blast Radius</span><span class="ticker__sep">◆</span>
-          <span>CCEP &amp; CNSF Certified</span><span class="ticker__sep">◆</span>
-          <span>AMD AI League (ROCm &amp; Llama)</span><span class="ticker__sep">◆</span>
-          <span>EAR Biometric Anti-Spoofing</span><span class="ticker__sep">◆</span>
-          <span>4-Tier Zero-Trust RBAC</span><span class="ticker__sep">◆</span>
-          <span>20 Verified Credentials</span><span class="ticker__sep">◆</span>
+        <div class="marquee__group">
+          <span>LangGraph</span><i class="diamond"></i>
+          <span>SentinelMesh AI SOC</span><i class="diamond"></i>
+          <span>Neo4j Blast Radius</span><i class="diamond"></i>
+          <span>ChromaDB</span><i class="diamond"></i>
+          <span>Hack The Box #4 &amp; #5</span><i class="diamond"></i>
+          <span>EAR Biometric Liveness</span><i class="diamond"></i>
+          <span>FastAPI</span><i class="diamond"></i>
+          <span>4-Tier Zero-Trust RBAC</span><i class="diamond"></i>
+          <span>VirusTotal &amp; AbuseIPDB</span><i class="diamond"></i>
+          <span>Splunk SIEM</span><i class="diamond"></i>
+          <span>AMD ROCm &amp; Llama</span><i class="diamond"></i>
+          <span>Docker Compose</span><i class="diamond"></i>
         </div>
       </div>
     </div>
 
     <!-- ======================================================================
-         02 // ABOUT & SECURITY ID CARD
+         03 // SELECTED WORK (8 PRODUCTION SYSTEMS · 12-COL EDITORIAL ROWS)
     ======================================================================= -->
-    <section id="about" class="section">
-      <div class="wrap">
-        <div class="about-grid reveal">
-          <div class="id-stage">
-            <div class="id-ring" aria-hidden="true"></div>
-            <div class="id-ring id-ring--outer" aria-hidden="true"></div>
+    <section id="work" class="editorial-sec">
+      <div class="page-wrap">
+        <div class="rule-divider draw-x"></div>
+        <div class="editorial-grid">
+          <aside class="sec-rail">
+            <h2 class="sec-heading">Selected work</h2>
+            <p class="sec-count meta" id="work-count">8 projects</p>
+            <div class="gold-tick draw-x"></div>
 
-            <div class="id-card">
-              <div class="id-card__top">
-                <span>SECURITY ID</span>
-                <span class="id-card__verified">● VERIFIED</span>
-              </div>
-
-              <div class="id-card__photo">
-                <img src="assets/portrait.jpg" alt="Muhammad Ali Saim" width="900" height="900" fetchpriority="high" />
-              </div>
-
-              <div class="id-meta">
-                <div>
-                  <span class="id-meta__k">Role</span>
-                  <span class="id-meta__v">AI &amp; Tech Intern</span>
-                </div>
-                <div>
-                  <span class="id-meta__k">Organization</span>
-                  <span class="id-meta__v">CAIPSD · IUB</span>
-                </div>
-                <div>
-                  <span class="id-meta__k">HTB Player</span>
-                  <span class="id-meta__v mono">#1101018</span>
-                </div>
-                <div>
-                  <span class="id-meta__k">Credentials</span>
-                  <span class="id-meta__v">20 Verified</span>
-                </div>
-              </div>
-
-              <a href="mailto:saimmalik4728@gmail.com" class="id-card__email">saimmalik4728@gmail.com</a>
-              <a href="assets/Muhammad_Ali_Saim_CV.pdf" download="Muhammad_Ali_Saim_CV.pdf" class="btn btn--primary btn--sm" style="width:100%">
-                <span>Download Official CV ↓</span>
-              </a>
+            <div class="rail-filters" role="tablist" aria-label="Filter projects">
+              <button type="button" class="filter-chip is-active" data-project-filter="all">All (8)</button>
+              <button type="button" class="filter-chip" data-project-filter="security">Security &amp; SOC</button>
+              <button type="button" class="filter-chip" data-project-filter="ai">Applied AI</button>
+              <button type="button" class="filter-chip" data-project-filter="enterprise">Enterprise</button>
             </div>
-          </div>
+          </aside>
 
-          <div class="about-copy">
-            <span class="kicker">// About</span>
-            <h2 class="sec-title">Autonomous defense &amp; <span>zero-trust</span> engineering.</h2>
-            <p>
-              I am a <strong>BS Cyber Security</strong> scholar (2023–2027) at <strong>The Islamia University of Bahawalpur (IUB)</strong> and a full-time <strong>AI &amp; Technology Intern</strong> at the <strong>Centre of AI and Professional Skills Development (CAIPSD)</strong>, where I have shipped 8+ production security, AI, and enterprise platforms.
-            </p>
-            <p>
-              My focus sits at the intersection of <strong>SOC automation, adversarial testing, and applied AI</strong> — from orchestrating 4-agent LangGraph + Neo4j incident triage pipelines (<strong>SentinelMesh</strong>) to engineering browser-side Eye Aspect Ratio (EAR) blink-liveness biometric verification and 4-tier RBAC access control systems.
-            </p>
-            <p>
-              Outside engineering, I have spent <strong>5+ years leading competitive esports rosters</strong> as Owner &amp; Head Coach of <strong>UC Official</strong>, sharpening calm tactical execution under pressure across both live CTF ranges and production incident response.
-            </p>
-
-            <div class="fact-list">
-              <div class="fact-item">
-                <span class="fact-item__arrow" aria-hidden="true">▸</span>
-                <div>
-                  <strong>Peak #4 &amp; #5 Hack The Box</strong>
-                  <small>20/20 &amp; 25/25 challenges (100% clear)</small>
-                </div>
-              </div>
-              <div class="fact-item">
-                <span class="fact-item__arrow" aria-hidden="true">▸</span>
-                <div>
-                  <strong>105+ Competitive Flags</strong>
-                  <small>HTB, CSCTF, EC-Council, TUCTF &amp; N0V4CTF</small>
-                </div>
-              </div>
-              <div class="fact-item">
-                <span class="fact-item__arrow" aria-hidden="true">▸</span>
-                <div>
-                  <strong>8+ Systems Shipped</strong>
-                  <small>AI SOC, cryptographic QR, EAR &amp; RBAC</small>
-                </div>
-              </div>
-              <div class="fact-item">
-                <span class="fact-item__arrow" aria-hidden="true">▸</span>
-                <div>
-                  <strong>20 Official Credentials</strong>
-                  <small>CCEP, CNSF, AMD AI League &amp; CAIPSD</small>
-                </div>
-              </div>
-            </div>
+          <div class="sec-body">
+            <div class="work-list" id="projects-grid"></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         03 // FLAGSHIP ARCHITECTURE: SENTINELMESH 4-AGENT AI SOC
+         04 // ABOUT + OVERSIZED STATS + 4-STEP AI SOC ARCHITECTURE DECK
     ======================================================================= -->
-    <section id="soc-lab" class="section section--alt">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div class="sec-head__copy">
-            <span class="kicker">// Flagship Architecture</span>
-            <h2 class="sec-title">SentinelMesh <span>AI SOC</span> Pipeline</h2>
-            <p class="sec-desc">
-              Four cooperating LangGraph agents that cut SIEM noise by 99.7%, enrich IOCs, map Neo4j blast radiuses, and issue containment playbooks in 0.93s.
-            </p>
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button type="button" class="btn btn--primary btn--sm" id="soc-autoplay-btn">Simulate Pipeline</button>
-            <a href="https://github.com/muhammadalisaim/sentinelmesh" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">GitHub Repo ↗</a>
-          </div>
-        </div>
+    <section id="about" class="editorial-sec">
+      <div class="page-wrap">
+        <div class="rule-divider draw-x"></div>
+        <div class="editorial-grid">
+          <aside class="sec-rail">
+            <h2 class="sec-heading">About</h2>
+            <p class="sec-count meta">IUB · CAIPSD</p>
+            <div class="gold-tick draw-x"></div>
+          </aside>
 
-        <div class="soc-card reveal">
-          <div class="soc-card__top">
-            <div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-                <span class="badge badge--accent">4 LangGraph Agents</span>
-                <span class="badge badge--cyan">Neo4j Blast-Radius Graph</span>
-                <span class="badge badge--teal">0.93s Autonomous MTTR</span>
-              </div>
-              <h3 style="font-family:var(--font-display);font-size:1.55rem;margin-bottom:10px">SentinelMesh / AegisSOC</h3>
-              <p style="color:var(--muted);font-size:0.94rem;margin-bottom:16px">
-                Submitted to the AMD Developer Hackathon ACT III (lablab.ai). Click any agent below to inspect its live telemetry logs and structured JSON/Cypher payload.
+          <div class="sec-body">
+            <p class="about-lead reveal">
+              Security operations should behave like deterministic software, not alert fatigue held together by manual guesswork.
+            </p>
+            <div class="about-prose reveal">
+              <p>
+                I am a BS Cyber Security scholar (2023–2027) at <strong>The Islamia University of Bahawalpur (IUB)</strong> and a full-time <strong>AI &amp; Technology Intern</strong> at the <strong>Centre of AI and Professional Skills Development (CAIPSD)</strong>, where I have shipped 8+ production security, AI, and enterprise platforms.
               </p>
-              <div class="chips">
-                <span class="chip">Python</span>
-                <span class="chip">FastAPI</span>
-                <span class="chip">LangGraph</span>
-                <span class="chip">Neo4j Cypher</span>
-                <span class="chip">ChromaDB</span>
-                <span class="chip">VirusTotal + AbuseIPDB</span>
-                <span class="chip">Next.js WebSockets</span>
-                <span class="chip">Docker Compose</span>
+              <p>
+                My engineering work lives at the boundary between <strong>autonomous multi-agent reasoning and deterministic security controls</strong> — from orchestrating 4-agent LangGraph + Neo4j incident triage pipelines (SentinelMesh) to browser-side Eye Aspect Ratio (EAR) blink-liveness verification and 4-tier RBAC access control systems.
+              </p>
+              <p>
+                Outside engineering, I have spent <strong>5+ years leading competitive esports rosters</strong> as Owner &amp; Head Coach of <strong>UC Official</strong>, building calm tactical execution under pressure across live Hack The Box ranges and production incident response.
+              </p>
+            </div>
+
+            <!-- 4-Column Oversized Serif Statistics Strip -->
+            <div class="stats-strip reveal">
+              <div class="stat-item">
+                <div class="stat-num" data-count-text="#4">#4</div>
+                <div class="stat-label">Peak Hack The Box finish (20/20 · 100% solve)</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num" data-count-text="99.7%">99.7%</div>
+                <div class="stat-label">SIEM noise reduced via ChromaDB triage</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num" data-count-text="0.93s">0.93s</div>
+                <div class="stat-label">End-to-end 4-agent containment MTTR</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num" data-count-text="20">20</div>
+                <div class="stat-label">Official verified exams, CTFs &amp; honors</div>
               </div>
             </div>
-            <div class="soc-img-box">
-              <img src="assets/sentinelmesh.jpg" alt="SentinelMesh Autonomous SOC Architecture" loading="lazy" />
-            </div>
-          </div>
 
-          <div class="soc-console">
-            <div class="soc-steps" id="soc-agent-steps" role="tablist" aria-label="SentinelMesh Pipeline Stages"></div>
-            <div class="soc-term" aria-live="polite">
-              <div class="soc-term__head">
-                <span id="soc-terminal-status" style="color:#2ee6a8;font-weight:700">ALERT ESCALATED [HIGH]</span>
-                <span id="soc-terminal-latency">Latency: 142ms</span>
+            <!-- Editorial 4-Step Architecture Diagram Card (Interactive SentinelMesh) -->
+            <div class="arch-box reveal" id="soc-lab">
+              <div class="arch-box__head">
+                <div>
+                  <h3 class="arch-box__title">How I architect autonomous SOC</h3>
+                  <p class="arch-box__sub meta">Model reasoning is dashed. Deterministic containment is solid. Click any stage to inspect live telemetry.</p>
+                </div>
+                <div class="arch-box__btns">
+                  <button type="button" class="filter-chip is-active" id="soc-autoplay-btn">Simulate pipeline</button>
+                  <a href="https://github.com/muhammadalisaim/sentinelmesh" target="_blank" rel="noopener noreferrer" class="filter-chip">SentinelMesh repo ↗</a>
+                </div>
               </div>
-              <div class="soc-term__body" id="soc-terminal-body"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ======================================================================
-         04 // SELECTED PROJECTS (8 PRODUCTION SYSTEMS)
-    ======================================================================= -->
-    <section id="projects" class="section">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div class="sec-head__copy">
-            <span class="kicker">// Production Work</span>
-            <h2 class="sec-title">Selected Security &amp; <span>AI Systems</span></h2>
-            <p class="sec-desc">
-              Real-world platforms shipped across CAIPSD (IUB), international AI hackathons, and open-source GitHub repositories.
-            </p>
-          </div>
-          <div class="filter-bar" role="tablist" aria-label="Filter projects">
-            <button type="button" class="filter-pill is-active" data-project-filter="all">All (8)</button>
-            <button type="button" class="filter-pill" data-project-filter="security">Security &amp; SOC</button>
-            <button type="button" class="filter-pill" data-project-filter="ai">Applied AI</button>
-            <button type="button" class="filter-pill" data-project-filter="enterprise">Enterprise Portals</button>
-          </div>
-        </div>
+              <div class="arch-flow" id="soc-agent-steps" role="tablist" aria-label="SentinelMesh 4-Agent Pipeline"></div>
 
-        <div class="proj-grid" id="projects-grid"></div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         05 // COMPETITIVE CTF SCOREBOARD
-    ======================================================================= -->
-    <section id="ctf" class="section section--alt">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div class="sec-head__copy">
-            <span class="kicker">// Adversarial Track Record</span>
-            <h2 class="sec-title">Capture The Flag <span>Scoreboard</span></h2>
-            <p class="sec-desc">
-              Verified Top-5 and Top-15 finishes across Hack The Box, Chronos critical-infrastructure cyber ranges, and EC-Council Active Directory labs.
-            </p>
-          </div>
-          <a href="https://ctf.hackthebox.com/user/profile/1101018" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">HTB Profile #1101018 ↗</a>
-        </div>
-
-        <div class="ctf-grid" id="ctf-grid"></div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         06 // TOOLS & TECHNICAL ARSENAL (CLEAN PILL CHIPS)
-    ======================================================================= -->
-    <section id="tools" class="section">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div class="sec-head__copy">
-            <span class="kicker">// Technical Arsenal</span>
-            <h2 class="sec-title">Security Stack &amp; <span>Tools</span></h2>
-            <p class="sec-desc">
-              Core defensive SIEM/SOAR tooling, offensive CTF techniques, agentic AI frameworks, and hardened full-stack technologies.
-            </p>
-          </div>
-        </div>
-
-        <div class="tools-groups reveal" id="tools-groups"></div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         07 // OFFICIAL CREDENTIALS VAULT (ALL 20 VERIFIED CERTIFICATES)
-    ======================================================================= -->
-    <section id="credentials" class="section section--alt">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div class="sec-head__copy">
-            <span class="kicker">// Verified Proof of Work</span>
-            <h2 class="sec-title">Official <span>Credentials</span> &amp; Vault</h2>
-            <p class="sec-desc">
-              Click any certificate to inspect the full-resolution record or verify authenticity directly with the issuing organization.
-            </p>
-          </div>
-
-          <div class="filter-bar" role="tablist" aria-label="Filter credentials">
-            <button type="button" class="filter-pill is-active" data-cert-filter="all">All (20)</button>
-            <button type="button" class="filter-pill" data-cert-filter="cert">Certifications (2)</button>
-            <button type="button" class="filter-pill" data-cert-filter="ctf">CTFs (10)</button>
-            <button type="button" class="filter-pill" data-cert-filter="hackathon">Contests (5)</button>
-            <button type="button" class="filter-pill" data-cert-filter="workshop">Honors &amp; Workshops (3)</button>
-          </div>
-        </div>
-
-        <div class="certs-grid" id="certs-grid"></div>
-
-        <div class="extra-panel reveal">
-          <div class="extra-panel__col">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-              <div>
-                <span class="kicker" style="margin-bottom:4px">// Google Developer Ecosystem</span>
-                <h3 style="font-family:var(--font-display);font-size:1.2rem">Google Developer Program — Premium Tier</h3>
+              <div class="arch-console" aria-live="polite">
+                <div class="arch-console__bar meta">
+                  <span id="soc-terminal-status" class="arch-status">ALERT ESCALATED [HIGH]</span>
+                  <span id="soc-terminal-latency">Latency: 142ms</span>
+                </div>
+                <div class="arch-console__body" id="soc-terminal-body"></div>
               </div>
-              <a href="https://me.developers.google.com/u/116359303684397883195" target="_blank" rel="noopener noreferrer" class="text-link">Profile ↗</a>
             </div>
-            <div class="tool-pills" id="gdev-badges-list"></div>
-          </div>
-
-          <div class="extra-panel__col">
-            <span class="kicker" style="margin-bottom:4px">// Additional Recognitions</span>
-            <h3 style="font-family:var(--font-display);font-size:1.2rem;margin-bottom:12px">Security Bootcamps &amp; Memberships</h3>
-            <ul class="clean-list" id="extra-creds-list"></ul>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================================
-         08 // EXPERIENCE, EDUCATION & LEADERSHIP TIMELINE
+         05 // EXPERIENCE (VERTICAL TIMELINE WITH SCROLL-DRIVEN GOLD RAIL)
     ======================================================================= -->
-    <section id="experience" class="section">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div class="sec-head__copy">
-            <span class="kicker">// Career &amp; Academic Trajectory</span>
-            <h2 class="sec-title">Experience &amp; <span>Background</span></h2>
+    <section id="experience" class="editorial-sec">
+      <div class="page-wrap">
+        <div class="rule-divider draw-x"></div>
+        <div class="editorial-grid">
+          <aside class="sec-rail">
+            <h2 class="sec-heading">Experience</h2>
+            <p class="sec-count meta">Engineering &amp; Leadership</p>
+            <div class="gold-tick draw-x"></div>
+          </aside>
+
+          <div class="sec-body">
+            <div class="exp-timeline" id="experience-timeline-wrap">
+              <div class="exp-rail" aria-hidden="true">
+                <div class="exp-rail__fill" id="exp-rail-fill"></div>
+              </div>
+              <ol class="exp-list" id="experience-timeline"></ol>
+            </div>
           </div>
         </div>
-
-        <div class="timeline reveal" id="experience-timeline"></div>
       </div>
     </section>
 
     <!-- ======================================================================
-         09 // CENTERED CONTACT & OFFICIAL PROFILES BAND
+         06 // CTF OPERATIONS LEDGER (VERIFIED HACK THE BOX & GLOBAL RANGES)
     ======================================================================= -->
-    <section id="contact" class="contact-band">
-      <div class="wrap reveal">
-        <span class="kicker">// Connect &amp; Collaborate</span>
-        <h2 class="contact-band__title">Let’s build &amp; defend critical systems.</h2>
-        <p class="contact-band__desc">
-          Available for SOC Analyst, Threat Detection, AI Security, and Full-Stack Security Engineering roles across Pakistan and remote global teams.
-        </p>
+    <section id="ctf" class="editorial-sec">
+      <div class="page-wrap">
+        <div class="rule-divider draw-x"></div>
+        <div class="editorial-grid">
+          <aside class="sec-rail">
+            <h2 class="sec-heading">CTF Operations</h2>
+            <p class="sec-count meta">105+ competitive flags</p>
+            <div class="gold-tick draw-x"></div>
+            <a href="https://ctf.hackthebox.com/user/profile/1101018" target="_blank" rel="noopener noreferrer" class="rail-ext sweep meta">HTB Profile #1101018 ↗</a>
+          </aside>
 
-        <div class="social-pills" id="contact-socials" aria-label="Official Profiles"></div>
-
-        <div class="contact-actions">
-          <a href="mailto:saimmalik4728@gmail.com" class="btn btn--primary btn--sm">Email saimmalik4728@gmail.com →</a>
-          <button type="button" class="btn btn--ghost btn--sm" data-copy-value="saimmalik4728@gmail.com" data-copy-label="Email">Copy Email</button>
-          <a href="https://wa.me/923287617476" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">WhatsApp +92 328 7617476 ↗</a>
-          <a href="assets/Muhammad_Ali_Saim_CV.pdf" download="Muhammad_Ali_Saim_CV.pdf" class="btn btn--ghost btn--sm">Resume PDF ↓</a>
+          <div class="sec-body">
+            <div class="ctf-ledger" id="ctf-grid"></div>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <div class="availability-note">● Based in Bahawalpur, Punjab, Pakistan · Open to On-Site &amp; Remote Opportunities</div>
+    <!-- ======================================================================
+         07 // SKILLS (2-COLUMN HAIRLINE-TOPPED CATEGORIES + CRISP RECT CHIPS)
+    ======================================================================= -->
+    <section id="skills" class="editorial-sec">
+      <div class="page-wrap">
+        <div class="rule-divider draw-x"></div>
+        <div class="editorial-grid">
+          <aside class="sec-rail">
+            <h2 class="sec-heading">Skills</h2>
+            <p class="sec-count meta">6 domains</p>
+            <div class="gold-tick draw-x"></div>
+          </aside>
+
+          <div class="sec-body">
+            <div class="skills-grid" id="tools-groups"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         08 // EDUCATION & 20 VERIFIED CREDENTIALS (+ AWARD CEREMONY PHOTOS)
+    ======================================================================= -->
+    <section id="credentials" class="editorial-sec">
+      <div class="page-wrap">
+        <div class="rule-divider draw-x"></div>
+        <div class="editorial-grid">
+          <aside class="sec-rail">
+            <h2 class="sec-heading">Education &amp; Credentials</h2>
+            <p class="sec-count meta">20 verified records</p>
+            <div class="gold-tick draw-x"></div>
+
+            <div class="rail-filters" role="tablist" aria-label="Filter credentials">
+              <button type="button" class="filter-chip is-active" data-cert-filter="all">All (20)</button>
+              <button type="button" class="filter-chip" data-cert-filter="cert">Exams (2)</button>
+              <button type="button" class="filter-chip" data-cert-filter="ctf">CTFs (10)</button>
+              <button type="button" class="filter-chip" data-cert-filter="hackathon">Contests (5)</button>
+              <button type="button" class="filter-chip" data-cert-filter="workshop">Honors &amp; Workshops (3)</button>
+            </div>
+          </aside>
+
+          <div class="sec-body">
+            <!-- Degree Entry -->
+            <div class="edu-row reveal">
+              <div class="edu-row__date meta">2023 – 2027</div>
+              <div class="edu-row__main">
+                <h3 class="edu-row__title">BS Cyber Security</h3>
+                <p class="edu-row__org">The Islamia University of Bahawalpur (IUB) · Faculty of Computing</p>
+                <p class="edu-row__desc">
+                  Focused on SOC automation, network defense, Active Directory security, digital forensics, applied cryptography, and autonomous multi-agent AI defense systems.
+                </p>
+              </div>
+            </div>
+
+            <!-- 20 Official Verified Certificates Plate Grid -->
+            <div class="certs-heading-bar">
+              <span class="meta">Official verified vault — click any record to inspect full image or ceremony photo</span>
+            </div>
+            <div class="certs-grid" id="certs-grid"></div>
+
+            <!-- Google Developer Program & Additional Recognitions -->
+            <div class="extra-grid reveal">
+              <div class="extra-col">
+                <div class="extra-col__head">
+                  <h3 class="extra-col__title">Google Developer Program — Premium Tier</h3>
+                  <a href="https://me.developers.google.com/u/116359303684397883195" target="_blank" rel="noopener noreferrer" class="sweep meta">Profile ↗</a>
+                </div>
+                <div class="chip-wrap" id="gdev-badges-list"></div>
+              </div>
+              <div class="extra-col">
+                <h3 class="extra-col__title">Additional Training &amp; Memberships</h3>
+                <ul class="dash-list" id="extra-creds-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         09 // CONTACT (GIANT SERIF STATEMENT · SWEEP EMAIL · 4-COL META)
+    ======================================================================= -->
+    <section id="contact" class="editorial-sec editorial-sec--contact">
+      <div class="page-wrap">
+        <div class="rule-divider draw-x"></div>
+        <div class="editorial-grid">
+          <aside class="sec-rail">
+            <h2 class="sec-heading">Contact</h2>
+            <p class="sec-count meta">Open to opportunities</p>
+            <div class="gold-tick draw-x"></div>
+          </aside>
+
+          <div class="sec-body">
+            <h3 class="contact-prompt reveal">
+              Building security or AI systems that have to hold under pressure? I’d like to hear about it.
+            </h3>
+
+            <div class="contact-email-row reveal">
+              <a href="mailto:saimmalik4728@gmail.com" class="contact-email sweep">saimmalik4728@gmail.com</a>
+              <button type="button" class="btn btn--outline btn--sm" data-copy-value="saimmalik4728@gmail.com" data-copy-label="Email">Copy email</button>
+            </div>
+
+            <div class="contact-meta-grid reveal">
+              <div class="contact-meta-item">
+                <span class="contact-meta-item__k meta">Phone / WhatsApp</span>
+                <a href="https://wa.me/923287617476" target="_blank" rel="noopener noreferrer" class="sweep">+92 328 7617476</a>
+              </div>
+              <div class="contact-meta-item">
+                <span class="contact-meta-item__k meta">Based in</span>
+                <span>Bahawalpur, Punjab, Pakistan</span>
+              </div>
+              <div class="contact-meta-item">
+                <span class="contact-meta-item__k meta">Elsewhere</span>
+                <div class="elsewhere-links" id="contact-socials"></div>
+              </div>
+              <div class="contact-meta-item">
+                <span class="contact-meta-item__k meta">Résumé</span>
+                <a href="assets/Muhammad_Ali_Saim_CV.pdf" download="Muhammad_Ali_Saim_CV.pdf" class="sweep">Download PDF ↓</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- ======================================================================
+       EDITORIAL FOOTER + SIGNATURE OVERSIZED GOLD SERIF WORDMARK
+  ======================================================================= -->
   <footer class="site-footer">
-    <div class="wrap site-footer__inner">
-      <div><strong style="color:var(--text)">Muhammad Ali Saim</strong> · Cybersecurity, SOC Automation &amp; AI Engineering</div>
-      <div class="mono" style="font-size:0.76rem">Press <kbd style="padding:2px 6px;border:1px solid var(--line);border-radius:4px">⌘K</kbd> / <kbd style="padding:2px 6px;border:1px solid var(--line);border-radius:4px">Ctrl+K</kbd> to search · © 2026</div>
+    <div class="page-wrap">
+      <div class="rule-divider"></div>
+      <div class="footer__meta meta">
+        <div>© 2026 Muhammad Ali Saim</div>
+        <div class="footer__links">
+          <a href="mailto:saimmalik4728@gmail.com" class="sweep">Email</a>
+          <a href="https://github.com/muhammadalisaim" target="_blank" rel="noopener noreferrer" class="sweep">GitHub</a>
+          <a href="https://www.linkedin.com/in/muhammad-ali-saim/" target="_blank" rel="noopener noreferrer" class="sweep">LinkedIn</a>
+          <a href="https://ctf.hackthebox.com/user/profile/1101018" target="_blank" rel="noopener noreferrer" class="sweep">Hack The Box</a>
+          <a href="assets/Muhammad_Ali_Saim_CV.pdf" download="Muhammad_Ali_Saim_CV.pdf" class="sweep">Résumé</a>
+        </div>
+        <div><a href="#intro" class="sweep">Back to top ↑</a></div>
+      </div>
+
+      <div class="footer__wordmark" aria-hidden="true">Muhammad Ali Saim</div>
     </div>
   </footer>
 
-  <!-- Floating Desktop Contact Pill -->
-  <a href="#contact" class="float-cta">Let’s Talk →</a>
-
-  <!-- Modal 1: Certificate Lightbox -->
+  <!-- ======================================================================
+       MODALS: CREDENTIAL LIGHTBOX (WITH SIDE-BY-SIDE PHOTO), CASE STUDY & ⌘K
+  ======================================================================= -->
   <div class="modal-backdrop" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
     <div class="modal-dialog">
       <div class="modal-dialog__head">
         <div>
-          <h3 id="cert-modal-title" style="font-family:var(--font-display);font-size:1.1rem">Credential Preview</h3>
-          <div class="mono" id="cert-modal-meta" style="font-size:0.72rem;color:var(--muted2);margin-top:3px"></div>
+          <h3 id="cert-modal-title" class="modal-title">Credential Preview</h3>
+          <div class="meta modal-meta" id="cert-modal-meta"></div>
         </div>
         <button type="button" class="icon-btn" data-close-modal aria-label="Close modal">✕</button>
       </div>
       <div class="cert-view-tabs" id="cert-view-tabs" role="tablist" aria-label="Credential View Mode" hidden>
-        <button type="button" class="filter-pill is-active" data-cert-view="both">Side-by-Side</button>
-        <button type="button" class="filter-pill" data-cert-view="cert">Official Certificate</button>
-        <button type="button" class="filter-pill" data-cert-view="photo">Award Ceremony Photo</button>
+        <button type="button" class="filter-chip is-active" data-cert-view="both">Side-by-Side</button>
+        <button type="button" class="filter-chip" data-cert-view="cert">Official Certificate</button>
+        <button type="button" class="filter-chip" data-cert-view="photo">Award Ceremony Photo</button>
       </div>
       <div class="lightbox-stage" id="cert-lightbox-stage">
         <img id="cert-modal-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Certificate Preview" />
         <img id="cert-modal-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Award Ceremony Photo" hidden />
       </div>
       <div class="modal-dialog__foot">
-        <div style="display:flex;gap:8px">
-          <button type="button" class="mini-btn" id="cert-prev-btn">← Previous</button>
-          <button type="button" class="mini-btn" id="cert-next-btn">Next →</button>
+        <div class="modal-foot-group">
+          <button type="button" class="filter-chip" id="cert-prev-btn">← Previous</button>
+          <button type="button" class="filter-chip" id="cert-next-btn">Next →</button>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <a id="cert-modal-raw" href="#" target="_blank" rel="noopener noreferrer" class="mini-btn">Full Image ↗</a>
-          <a id="cert-modal-verify" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Verify Record ↗</a>
+        <div class="modal-foot-group">
+          <a id="cert-modal-raw" href="#" target="_blank" rel="noopener noreferrer" class="filter-chip">Full Image ↗</a>
+          <a id="cert-modal-verify" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--solid btn--sm">Verify Record ↗</a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal 2: Project Architecture Case Study -->
   <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="project-modal-title" hidden>
-    <div class="modal-dialog" style="max-width:740px">
+    <div class="modal-dialog modal-dialog--narrow">
       <div class="modal-dialog__head">
-        <h3 id="project-modal-title" style="font-family:var(--font-display);font-size:1.15rem">System Case Study</h3>
+        <h3 id="project-modal-title" class="modal-title">System Architecture</h3>
         <button type="button" class="icon-btn" data-close-modal aria-label="Close modal">✕</button>
       </div>
       <div id="project-modal-body"></div>
       <div class="modal-dialog__foot">
-        <button type="button" class="mini-btn" data-close-modal>Close</button>
-        <a id="project-modal-repo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Open GitHub Repository ↗</a>
+        <button type="button" class="filter-chip" data-close-modal>Close</button>
+        <a id="project-modal-repo" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--solid btn--sm">Open GitHub Repository ↗</a>
       </div>
     </div>
   </div>
 
-  <!-- Modal 3: Command Palette (⌘K / Ctrl+K) -->
   <div class="modal-backdrop" id="cmd-modal" role="dialog" aria-modal="true" aria-label="Quick Search" hidden>
     <div class="cmd-dialog">
       <div class="cmd-input-wrap">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" style="color:var(--accent2);flex-shrink:0"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" class="cmd-input" id="cmd-input" placeholder="Search projects, 20 certificates, GitHub, HTB, CV..." autocomplete="off" />
-        <button type="button" class="mini-btn" data-close-modal>ESC</button>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--pyrite);flex-shrink:0"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.4" y2="16.4"/></svg>
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="Search projects, 20 credentials, HTB, GitHub, CV..." autocomplete="off" />
+        <button type="button" class="filter-chip" data-close-modal>ESC</button>
       </div>
       <div class="cmd-list" id="cmd-list"></div>
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast meta" id="toast" role="status" aria-live="polite"></div>
 
   <script src="scripts/data.js"></script>
   <script src="scripts/app.js"></script>
