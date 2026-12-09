@@ -402,6 +402,17 @@ RETURN crown.name AS CrownJewel, crown.exposure_score AS Risk
       detail: "Awarded for outstanding performance, attendance, and successfully completing & submitting an AI engineering solution built on AMD ROCm and Llama in the AMD AI League."
     },
     {
+      id: "caipsd-appreciation",
+      category: "workshop",
+      title: "Certificate of Appreciation — AI Team Innovation & Contributions",
+      issuer: "CAIPSD · Directorate of IT, IUB",
+      date: "Dec 2026",
+      credentialId: "AI Team Recognition · CAIPSD Centre",
+      verifyUrl: "mailto:caipsd@iub.edu.pk",
+      image: "assets/certs/caipsd-appreciation.jpg",
+      detail: "Presented by Mr. Faisal Shahzad (Director IT) and Mr. Muhammad Farid Zamir (CAIPSD Manager) in recognition of innovation, dedication, and technical contributions to the CAIPSD AI Team."
+    },
+    {
       id: "tuctf-2026",
       category: "ctf",
       title: "TUCTF 2026 — 146th University Bracket / 262nd Overall",
