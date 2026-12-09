@@ -35,7 +35,7 @@
   --radius: 18px;
   --radius-md: 14px;
   --radius-sm: 10px;
-  --wrap: 100%;
+  --wrap: 1460px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: dark;
 }
@@ -135,8 +135,8 @@ ul { list-style: none; }
   max-width: var(--wrap);
   margin-inline: auto;
   padding-inline:
-    max(clamp(16px, 3.6vw, 56px), env(safe-area-inset-left))
-    max(clamp(16px, 3.6vw, 56px), env(safe-area-inset-right));
+    max(clamp(16px, 4vw, 48px), env(safe-area-inset-left))
+    max(clamp(16px, 4vw, 48px), env(safe-area-inset-right));
 }
 
 /* ==========================================================================
@@ -358,27 +358,124 @@ ul { list-style: none; }
    ========================================================================== */
 .hero {
   position: relative;
+  overflow: hidden;
   min-height: calc(100svh - 46px);
   display: flex;
   align-items: center;
   padding: 100px 0 54px;
-  background:
-    radial-gradient(760px 480px at 88% 12%, rgba(225, 29, 72, 0.12), transparent 70%),
-    radial-gradient(680px 440px at 10% 18%, rgba(45, 212, 255, 0.09), transparent 72%),
-    var(--bg);
+  background: var(--bg);
 }
 
-:root[data-theme="light"] .hero {
-  background:
-    radial-gradient(760px 480px at 88% 12%, rgba(190, 18, 60, 0.06), transparent 70%),
-    radial-gradient(680px 440px at 10% 18%, rgba(14, 107, 138, 0.06), transparent 72%),
-    var(--bg);
+.hero > .wrap {
+  position: relative;
+  z-index: 2;
+}
+
+/* Subtle GPU-Composited Ambient Background Animation (Zero-Lag Pure CSS) */
+.hero__ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: -48px;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(ellipse 82% 74% at 50% 46%, #000 22%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 82% 74% at 50% 46%, #000 22%, transparent 82%);
+  animation: grid-drift 22s linear infinite;
+  will-change: transform;
+}
+
+:root[data-theme="light"] .hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(22, 32, 51, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 32, 51, 0.055) 1px, transparent 1px);
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero-orb--crimson {
+  width: clamp(380px, 44vw, 680px);
+  height: clamp(380px, 44vw, 680px);
+  top: -12%;
+  right: -6%;
+  background: radial-gradient(circle, rgba(225, 29, 72, 0.19) 0%, rgba(225, 29, 72, 0.05) 45%, transparent 72%);
+  animation: orb-float-a 16s ease-in-out infinite alternate;
+}
+
+.hero-orb--cyan {
+  width: clamp(360px, 42vw, 640px);
+  height: clamp(360px, 42vw, 640px);
+  bottom: -16%;
+  left: -8%;
+  background: radial-gradient(circle, rgba(45, 212, 255, 0.15) 0%, rgba(46, 230, 168, 0.04) 46%, transparent 72%);
+  animation: orb-float-b 20s ease-in-out infinite alternate;
+}
+
+:root[data-theme="light"] .hero-orb--crimson {
+  background: radial-gradient(circle, rgba(190, 18, 60, 0.1) 0%, rgba(190, 18, 60, 0.03) 45%, transparent 72%);
+}
+
+:root[data-theme="light"] .hero-orb--cyan {
+  background: radial-gradient(circle, rgba(14, 107, 138, 0.09) 0%, rgba(4, 120, 87, 0.03) 46%, transparent 72%);
+}
+
+.hero-scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 5%, rgba(45, 212, 255, 0.35) 35%, rgba(225, 29, 72, 0.45) 65%, transparent 95%);
+  opacity: 0.55;
+  animation: hero-scan 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+:root[data-theme="light"] .hero-scan-line {
+  opacity: 0.28;
+}
+
+@keyframes grid-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(52px, 52px, 0); }
+}
+
+@keyframes orb-float-a {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-48px, 34px, 0) scale(1.08); }
+  100% { transform: translate3d(-18px, -24px, 0) scale(0.96); }
+}
+
+@keyframes orb-float-b {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(54px, -36px, 0) scale(1.1); }
+  100% { transform: translate3d(20px, 22px, 0) scale(0.95); }
+}
+
+@keyframes hero-scan {
+  0% { transform: translate3d(0, -10px, 0); opacity: 0; }
+  12% { opacity: 0.55; }
+  88% { opacity: 0.45; }
+  100% { transform: translate3d(0, 102vh, 0); opacity: 0; }
 }
 
 .hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
-  gap: clamp(2rem, 4.5vw, 5.5rem);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4.2vw, 4.8rem);
   align-items: center;
 }
 
@@ -414,10 +511,11 @@ ul { list-style: none; }
 
 .hero__title {
   font-family: var(--font-display);
-  font-size: clamp(36px, 5.4vw, 86px);
+  font-size: clamp(24px, 3.65vw, 58px);
   font-weight: 900;
-  line-height: 1.04;
+  line-height: 1.08;
   letter-spacing: -0.03em;
+  white-space: nowrap;
   margin-bottom: 16px;
 }
 
@@ -1780,7 +1878,8 @@ ul { list-style: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .ticker__track, .id-ring, .status-pill__dot, .hero__caret { animation: none; }
+  .ticker__track, .id-ring, .status-pill__dot, .hero__caret,
+  .hero-grid-bg, .hero-orb, .hero-scan-line { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
 
@@ -1823,13 +1922,6 @@ ul { list-style: none; }
   }
 }
 
-@media (min-width: 1520px) {
-  .proj-grid,
-  .certs-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 1200px) and (min-width: 1025px) {
   .nav__inner {
     gap: 12px;
@@ -1859,6 +1951,10 @@ ul { list-style: none; }
     min-height: auto;
     display: block;
     padding: 112px 0 60px;
+  }
+
+  .hero__title {
+    font-size: clamp(24px, 6.8vw, 54px);
   }
 
   .hero__grid {
@@ -2109,6 +2205,9 @@ ul { list-style: none; }
   .social-pills,
   .id-meta {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .hero__title {
+    font-size: clamp(22px, 7vw, 25px);
   }
 }
 
