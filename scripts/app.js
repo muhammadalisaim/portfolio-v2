@@ -416,9 +416,15 @@ muhammad-ali-saim
       .map(
         (cert) => `
         <article class="card cert-card reveal" data-cert-cat="${cert.category}">
-          <button type="button" class="cert-thumb ${cert.portrait ? "cert-thumb--portrait" : ""}" data-open-cert="${cert.id}" aria-label="Inspect certificate: ${cert.title}">
-            <img src="${cert.image}" alt="${cert.title} — ${cert.issuer}" loading="lazy" decoding="async" />
-            <span class="cert-thumb__tag">Expand ↗</span>
+          <button type="button" class="cert-thumb ${cert.portrait ? "cert-thumb--portrait" : ""} ${cert.ceremonyPhoto ? "cert-thumb--pair" : ""}" data-open-cert="${cert.id}" aria-label="Inspect certificate: ${cert.title}">
+            ${
+              cert.ceremonyPhoto
+                ? `<span class="cert-thumb__pane"><img src="${cert.image}" alt="${cert.title} — ${cert.issuer}" loading="lazy" decoding="async" /></span>
+                   <span class="cert-thumb__pane cert-thumb__pane--photo"><img src="${cert.ceremonyPhoto}" alt="${cert.ceremonyCaption || cert.title + " Ceremony Photo"}" loading="lazy" decoding="async" /></span>
+                   <span class="cert-thumb__tag">Cert + Photo ↗</span>`
+                : `<img src="${cert.image}" alt="${cert.title} — ${cert.issuer}" loading="lazy" decoding="async" />
+                   <span class="cert-thumb__tag">Expand ↗</span>`
+            }
           </button>
           <div class="cert-body">
             <div>
@@ -532,10 +538,36 @@ muhammad-ali-saim
   const certModal = document.getElementById("cert-modal");
   const certModalTitle = document.getElementById("cert-modal-title");
   const certModalImg = document.getElementById("cert-modal-img");
+  const certModalPhoto = document.getElementById("cert-modal-photo");
+  const certViewTabs = document.getElementById("cert-view-tabs");
+  const certLightboxStage = document.getElementById("cert-lightbox-stage");
   const certModalMeta = document.getElementById("cert-modal-meta");
   const certModalVerify = document.getElementById("cert-modal-verify");
   const certModalRaw = document.getElementById("cert-modal-raw");
   let currentCertIdx = 0;
+
+  function setCertModalView(mode) {
+    const cert = DATA.certificates[currentCertIdx];
+    if (!cert || !certModalImg || !certModalPhoto || !certLightboxStage) return;
+    const hasPhoto = Boolean(cert.ceremonyPhoto);
+    const activeMode = hasPhoto ? mode : "cert";
+
+    certLightboxStage.classList.toggle("is-split", activeMode === "both");
+    certModalImg.hidden = activeMode === "photo";
+    certModalPhoto.hidden = !hasPhoto || activeMode === "cert";
+
+    if (certModalRaw) {
+      certModalRaw.href = activeMode === "photo" && hasPhoto ? cert.ceremonyPhoto : cert.image;
+      certModalRaw.textContent = activeMode === "photo" && hasPhoto ? "Full Photo ↗" : "Full Image ↗";
+    }
+    certViewTabs?.querySelectorAll("[data-cert-view]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.getAttribute("data-cert-view") === activeMode);
+    });
+  }
+
+  certViewTabs?.querySelectorAll("[data-cert-view]").forEach((btn) => {
+    btn.addEventListener("click", () => setCertModalView(btn.getAttribute("data-cert-view")));
+  });
 
   function openCertByIndex(idx) {
     if (!certModal) return;
@@ -544,8 +576,19 @@ muhammad-ali-saim
     certModalTitle.textContent = cert.title;
     certModalImg.src = cert.image;
     certModalImg.alt = `${cert.title} Certificate`;
+    if (certModalPhoto) {
+      if (cert.ceremonyPhoto) {
+        certModalPhoto.src = cert.ceremonyPhoto;
+        certModalPhoto.alt = cert.ceremonyCaption || `${cert.title} — Award Ceremony Photo`;
+      } else {
+        certModalPhoto.hidden = true;
+      }
+    }
+    if (certViewTabs) {
+      certViewTabs.hidden = !cert.ceremonyPhoto;
+    }
+    setCertModalView(cert.ceremonyPhoto ? "both" : "cert");
     certModalMeta.textContent = `${cert.issuer} · ${cert.date} · ID: ${cert.credentialId}`;
-    certModalRaw.href = cert.image;
     if (cert.verifyUrl) {
       certModalVerify.href = cert.verifyUrl;
       certModalVerify.hidden = false;

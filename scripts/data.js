@@ -410,6 +410,8 @@ RETURN crown.name AS CrownJewel, crown.exposure_score AS Risk
       credentialId: "AI Team Recognition · CAIPSD Centre",
       verifyUrl: "mailto:caipsd@iub.edu.pk",
       image: "assets/certs/caipsd-appreciation.jpg",
+      ceremonyPhoto: "assets/certs/caipsd-appreciation-ceremony.jpg",
+      ceremonyCaption: "Receiving Certificate of Appreciation at CAIPSD Centre, IUB",
       detail: "Presented by Mr. Faisal Shahzad (Director IT) and Mr. Muhammad Farid Zamir (CAIPSD Manager) in recognition of innovation, dedication, and technical contributions to the CAIPSD AI Team."
     },
     {
@@ -454,6 +456,8 @@ RETURN crown.name AS CrownJewel, crown.exposure_score AS Risk
       credentialId: "8 Hours Intensive (4 Hrs/Day) · CAIPSD",
       verifyUrl: "mailto:caipsd@iub.edu.pk",
       image: "assets/certs/iub-ai-unleashed.jpg",
+      ceremonyPhoto: "assets/certs/iub-ai-unleashed-ceremony.jpg",
+      ceremonyCaption: "Receiving 2 Days AI Unleashed Certificate at Directorate of IT, IUB",
       detail: "Completed 2-day (4 hours/day) hands-on AI engineering workshop on Antigravity and modern agentic AI tools at The Islamia University of Bahawalpur."
     },
     {
